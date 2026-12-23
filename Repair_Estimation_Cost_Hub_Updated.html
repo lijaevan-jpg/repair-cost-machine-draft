@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Maintenance • Repair Estimation & Cost Hub</title>
+  <style id="dynamic-print-page-style">
+    @page { size: A4 portrait; margin: 10mm; }
+  </style>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --input: #060911;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .flex-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-machine-preset { display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    @media (max-width: 860px) { .grid-machine-preset { grid-template-columns: 1fr; } }
+
+    h1 { margin: 0; font-size: 19px; font-weight: 700; color: #fff; }
+    h2 { margin: 0 0 4px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber); }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid #374151;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--amber); }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-sky { background: #0284c7; color: #fff; }
+    .btn-dark { background: #1f2937; color: #e5e7eb; border-color: #374151; }
+    .btn-rose { background: #4c0519; color: #fda4af; border-color: #881337; }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; background: var(--card); border: 1px solid var(--border); padding: 8px; border-radius: 14px; margin-bottom: 18px; }
+    .nav-tab { padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; border: none; background: transparent; color: var(--muted); }
+    .nav-tab.active { background: var(--amber); color: #090d16; }
+
+    .saved-file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #060911;
+      border: 1px solid #065f46;
+      color: #a7f3d0;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .saved-file-chip button {
+      background: transparent;
+      border: none;
+      color: #fda4af;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 2px;
+      font-size: 12px;
+    }
+    .saved-file-chip button:hover { color: #f43f5e; }
+
+    .custom-col-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-mini-btn {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .pill-mini-btn:hover { background: #38bdf8; color: #090d16; }
+    .pill-mini-btn.del:hover { background: #e11d48; color: #fff; }
+
+    .checklist-box {
+      max-height: 210px;
+      overflow-y: auto;
+      background: #060911;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .cat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: left; cursor: pointer; color: var(--text); }
+    .cat-card.active { border-color: var(--amber); background: rgba(245, 158, 11, 0.14); }
+    .cat-card .c-val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #060911; color: var(--muted); text-transform: uppercase; font-size: 11px; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 10px; border-bottom: 1px solid #1f2937; vertical-align: middle; }
+    .text-right { text-align: right; }
+    .text-amber { color: var(--amber); font-weight: 700; }
+    .text-emerald { color: var(--emerald); font-weight: 700; }
+    .text-sky { color: var(--sky); font-weight: 700; }
+
+    .price-cell-wrap { display: flex; align-items: center; gap: 5px; }
+    .save-price-btn {
+      background: #065f46;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .save-price-btn:hover { background: #10b981; color: #090d16; }
+
+    .pdf-preview-wrapper {
+      background: #e5e7eb;
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .pdf-paper-sheet {
+      background: #fff;
+      color: #000;
+      margin: 0 auto;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .p-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .p-table td, .p-table th { border: 1px solid #000; color: #000; background: #fff; word-wrap: break-word; }
+    .p-title { font-weight: 700; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-hdr { font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-chk { font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #059669; color: #fff; padding: 11px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; z-index: 9999; }
+    .hidden { display: none !important; }
+
+    #official-print-area { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      #app-ui { display: none !important; }
+      #official-print-area { display: block !important; width: 100%; font-family: Arial, Helvetica, sans-serif; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div id="official-print-area"></div>
+
+  <div id="app-ui" class="container">
+    <div class="card">
+      <div class="flex-between">
+        <div>
+          <h1>Workshop Maintenance • Repair Estimation & Cost Hub</h1>
+          <div id="storage-status" class="sub">Initializing workshop database...</div>
+        </div>
+        <div class="flex-wrap">
+          <label class="btn btn-amber" style="margin:0; cursor:pointer;">
+            + Upload Excel Sheets / Trackers
+            <input id="excel-upload-input" type="file" multiple accept=".xlsx,.xls" class="hidden" />
+          </label>
+          <button id="btn-export-json" type="button" class="btn btn-dark">Export Backup (.json)</button>
+          <label class="btn btn-dark" style="margin:0; cursor:pointer;">
+            Restore Backup
+            <input id="json-import-input" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-clear-all" type="button" class="btn btn-rose">Remove All Sheets</button>
+        </div>
+      </div>
+
+      <div id="saved-files-bar" class="hidden" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+        <div class="sub" style="margin-bottom: 6px; color: #10b981; font-weight: 600;">
+          Stored Excel Files (Kept automatically across reloads):
+        </div>
+        <div id="saved-files-list" class="flex-wrap"></div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button id="tab-estimator" type="button" class="nav-tab active">1. Machine Dropdown, Presets & End Order Sheet PDF</button>
+      <button id="tab-consolidation" type="button" class="nav-tab">2. Master Excel Cost Consolidation & Audit</button>
+    </div>
+
+    <!-- VIEW 1 -->
+    <div id="view-estimator">
+      <div class="card grid-machine-preset">
+        <div>
+          <h2>1. Machine Name Drop Down</h2>
+          <label for="machine-select">Select Machine Name Only (Right Preset Dropdown Follows Selection)</label>
+          <select id="machine-select" style="font-weight:700; border-color:var(--amber);"></select>
+
+          <div id="new-machine-box" class="flex-wrap hidden" style="margin-top:8px; padding:8px; background:#060911; border:1px solid #f59e0b; border-radius:8px;">
+            <input id="new-machine-name" type="text" placeholder="Enter Machine Name (e.g. BG30, HBR610)..." style="flex:1; min-width:140px;" />
+            <button id="btn-confirm-add-machine" type="button" class="btn btn-amber">Add</button>
+            <button id="btn-cancel-add-machine" type="button" class="btn btn-dark">Cancel</button>
+          </div>
+
+          <div class="flex-wrap" style="margin-top: 10px;">
+            <button id="btn-toggle-add-machine" type="button" class="btn btn-dark" style="color:#38bdf8;">
+              + Add Machine
+            </button>
+            <button id="btn-delete-machine" type="button" class="btn btn-rose">
+              ✕ Remove Machine
+            </button>
+            <button id="btn-toggle-lib-form" type="button" class="btn btn-dark" style="color:#f59e0b;">
+              + Add Part to <span class="cur-machine-badge">C6</span>
+            </button>
+            <button id="btn-toggle-price-mgr" type="button" class="btn btn-dark" style="color:#10b981;">
+              Edit <span class="cur-machine-badge">C6</span> Parts & Prices
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2>2. <span class="cur-machine-badge">C6</span> Custom Presets Drop Down</h2>
+          <label for="preset-select">Choose a Preset or Imported Excel Sheet for <strong class="cur-machine-badge" style="color:#f59e0b;">C6</strong> (Auto-Fills Below)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="preset-select" style="flex:1; border-color:#0284c7;"></select>
+            <button id="btn-apply-selected-preset" type="button" class="btn btn-amber" style="white-space:nowrap;">
+              Apply Preset
+            </button>
+          </div>
+
+          <div class="grid-4" style="margin-top:10px; padding:10px; background:#060911; border:1px solid #1f2937; border-radius:9px;">
+            <div><label for="preset-subtitle-filter">Filter by Subtitle / Description</label><input id="preset-subtitle-filter" type="text" placeholder="Search preset subtitle..." /></div>
+            <div><label for="preset-category-filter">Filter by Maintenance Category</label><select id="preset-category-filter"><option value="ALL">All Categories</option><option value="Preventive Maintainance">Preventive Maintenance</option><option value="Corrective Maintainance">Corrective Maintenance</option><option value="Property Damage">Property Damage</option><option value="Modification">Modification</option></select></div>
+            <div style="display:flex; align-items:flex-end;"><button id="btn-clear-preset-filters" type="button" class="btn btn-dark" style="width:100%; justify-content:center;">Clear Preset Filters</button></div>
+          </div>
+          <div class="flex-wrap" style="margin-top: 10px;">
+            <button id="btn-toggle-preset-builder" type="button" class="btn btn-sky">
+              + New <span class="cur-machine-badge">C6</span> Preset
+            </button>
+            <button id="btn-toggle-tab-mapper" type="button" class="btn btn-dark" style="color:#f59e0b;">
+              ⇄ Re-Assign Excel Presets
+            </button>
+            <button id="btn-rename-selected-preset" type="button" class="btn btn-dark">
+              ✎ Rename Preset
+            </button>
+            <button id="btn-delete-selected-preset" type="button" class="btn btn-rose">
+              ✕ Delete Preset
+            </button>
+          </div>
+
+          <div id="rename-preset-box" class="flex-wrap hidden" style="margin-top: 10px; padding: 10px; background: #060911; border: 1px solid #f59e0b; border-radius: 10px;">
+            <input id="edit-preset-code" type="text" placeholder="Preset Name (e.g. C6 P1)" style="width: 170px;" />
+            <input id="edit-preset-title" type="text" placeholder="Preset Description" style="width: 230px;" />
+            <button id="btn-confirm-rename-preset" type="button" class="btn btn-amber">Save Name</button>
+            <button id="btn-cancel-rename-preset" type="button" class="btn btn-dark">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Excel Preset Re-Mapper Panel -->
+      <div id="tab-mapper-card" class="card hidden" style="border-color: rgba(245,158,11,0.5);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <div>
+            <h2>Move Imported Excel Presets Between Machines</h2>
+            <div class="sub">Re-assign any imported Excel sheet preset and its parts to the right Machine Name</div>
+          </div>
+          <button id="btn-close-tab-mapper" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Done</button>
+        </div>
+        <div id="tab-mapper-body"></div>
+      </div>
+
+      <!-- Collapsible Library Pricing Manager Panel -->
+      <div id="price-mgr-card" class="card hidden" style="border-color: rgba(16,185,129,0.5);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <div>
+            <h2>Edit Saved <span class="cur-machine-badge">C6</span> Parts, Unit Prices & Suppliers</h2>
+            <div class="sub">Only parts belonging to <strong class="cur-machine-badge">C6</strong> are shown here</div>
+          </div>
+          <button id="btn-close-price-mgr" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Done</button>
+        </div>
+        <div class="table-wrap" style="max-height: 300px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Part / Component Name</th>
+                <th style="width: 175px;">Category</th>
+                <th style="width: 130px;">Supplier</th>
+                <th style="width: 100px;">Site/Yard</th>
+                <th class="text-right" style="width: 120px;">Unit Price (SGD)</th>
+                <th style="width: 55px;"></th>
+              </tr>
+            </thead>
+            <tbody id="price-mgr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Add New Preset Builder Panel -->
+      <div id="preset-builder-card" class="card hidden" style="border-color: rgba(245,158,11,0.6);">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <h2>Create New Custom Preset for <span class="cur-machine-badge">C6</span></h2>
+          <button id="btn-close-preset-builder" type="button" class="btn btn-dark" style="padding:4px 10px;">✕ Close</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 12px;">
+          <div>
+            <label>Preset Name / Code</label>
+            <input id="new-preset-code" type="text" placeholder="e.g. C6 P4 or Hydraulic Kit" />
+          </div>
+          <div>
+            <label>Preset Subtitle / Description</label>
+            <input id="new-preset-title" type="text" placeholder="e.g. Hydraulic Hose & Seal Kit" />
+          </div>
+          <div>
+            <label>Maintenance Category</label>
+            <select id="new-preset-cat">
+              <option value="Preventive Maintainance">Preventive Maintainance</option>
+              <option value="Corrective Maintainance">Corrective Maintainance</option>
+              <option value="Property Damage">Property Damage</option>
+              <option value="Modification">Modification</option>
+            </select>
+          </div>
+          <div>
+            <label>Default Priority</label>
+            <select id="new-preset-priority">
+              <option value="P1">P1 Urgent</option>
+              <option value="P2" selected>P2 - 7 Days</option>
+              <option value="P3">P3 7-30 Days</option>
+              <option value="P4">P4 30-60 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Select <span class="cur-machine-badge">C6</span> Parts Included in This Preset (or click "Save Current Table Rows Below as This Preset")</label>
+        <div id="preset-parts-checklist" class="checklist-box" style="margin-bottom: 12px;"></div>
+
+        <div class="flex-between">
+          <button id="btn-save-current-rows-as-preset" type="button" class="btn btn-dark" style="color:#38bdf8;">
+            Save Current Table Rows Below as This Preset
+          </button>
+          <button id="btn-create-preset" type="button" class="btn btn-amber">
+            Save New Preset to <span class="cur-machine-badge">C6</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Add New Part to Dropdown Library -->
+      <div id="lib-part-card" class="card hidden" style="border-color: rgba(245,158,11,0.5);">
+        <h2>Add New Part Permanently to <span class="cur-machine-badge">C6</span> Library</h2>
+        <div class="grid-4" style="margin-top: 10px;">
+          <div>
+            <label>Part / Component Name</label>
+            <input id="lib-part-name" type="text" placeholder="e.g. Hydraulic Swivel Seal" />
+          </div>
+          <div>
+            <label>Supplier</label>
+            <input id="lib-part-supplier" type="text" value="YWH" />
+          </div>
+          <div>
+            <label>Site / Yard</label>
+            <select id="lib-part-alloc">
+              <option value="Yard">Yard</option>
+              <option value="Site">Site</option>
+            </select>
+          </div>
+          <div>
+            <label>Maintenance Category</label>
+            <select id="lib-part-cat">
+              <option value="Preventive Maintainance">Preventive Maintainance</option>
+              <option value="Corrective Maintainance">Corrective Maintainance</option>
+              <option value="Property Damage">Property Damage</option>
+              <option value="Modification">Modification</option>
+            </select>
+          </div>
+          <div>
+            <label>Default Qty</label>
+            <input id="lib-part-qty" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label>Unit Price (SGD)</label>
+            <input id="lib-part-price" type="number" step="0.01" placeholder="0.00" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button id="btn-save-lib-part" type="button" class="btn btn-amber" style="width:100%; justify-content:center;">Save Part to <span class="cur-machine-badge">C6</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="category-cards" class="grid-5" style="margin-bottom: 18px;"></div>
+
+      <div class="card">
+        <div class="flex-between" style="border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;">
+          <div>
+            <h2>End Order Sheet Details (ASE-OE-FM-1013-SGP Rev: 0_2 Oct 2017)</h2>
+            <div class="sub">Dropdown parts in each row automatically match <strong class="cur-machine-badge">C6</strong> — adjust Qty or Unit Price anytime</div>
+          </div>
+          <button id="btn-toggle-pdf-editor" type="button" class="btn btn-dark" style="color:#38bdf8; border-color:#0284c7;">
+            ⚙ Edit PDF Format & Live Preview
+          </button>
+        </div>
+
+        <!-- Collapsible PDF Formatting & Live Preview Panel -->
+        <div id="pdf-editor-card" class="hidden" style="background:#060911; border:1px solid #0284c7; border-radius:12px; padding:16px; margin-bottom:16px;">
+          <div class="flex-between" style="margin-bottom: 12px;">
+            <div>
+              <h2 style="color:#38bdf8;">PDF Layout, Custom Columns & Live Preview</h2>
+              <div class="sub">Add custom columns, toggle fields, and inspect the exact PDF layout below</div>
+            </div>
+            <div class="flex-wrap">
+              <button id="btn-reset-pdf-cfg" type="button" class="btn btn-dark">Reset Default Format</button>
+              <button id="btn-close-pdf-editor" type="button" class="btn btn-dark">✕ Hide</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 12px;">
+            <div>
+              <label>Document Main Title</label>
+              <input id="pdf-cfg-title" type="text" placeholder="Repair Estimation" />
+            </div>
+            <div>
+              <label>Company / Department Header (Optional)</label>
+              <input id="pdf-cfg-company" type="text" placeholder="e.g. KELLER FOUNDATIONS (S.E. ASIA) PTE LTD" />
+            </div>
+            <div>
+              <label>Footer Document Code</label>
+              <input id="pdf-cfg-footer" type="text" placeholder="ASE-OE-FM-1013-SGP  Rev: 0_2 Oct 2017" />
+            </div>
+            <div>
+              <label>Currency Prefix</label>
+              <input id="pdf-cfg-currency" type="text" placeholder="SGD" />
+            </div>
+
+            <div>
+              <label>Paper Size & Orientation</label>
+              <select id="pdf-cfg-paper">
+                <option value="A4 portrait">A4 Portrait</option>
+                <option value="A4 landscape">A4 Landscape</option>
+                <option value="letter portrait">Letter Portrait</option>
+              </select>
+            </div>
+            <div>
+              <label>Font Size & Spacing</label>
+              <select id="pdf-cfg-density">
+                <option value="compact">Compact (9.5px • Tight Rows)</option>
+                <option value="standard">Standard (11px • Official Form)</option>
+                <option value="spacious">Spacious (12.5px • Large Print)</option>
+              </select>
+            </div>
+            <div>
+              <label>Minimum Table Rows (Includes Blank Lines)</label>
+              <input id="pdf-cfg-minrows" type="number" min="5" max="35" step="1" />
+            </div>
+            <div>
+              <label>Color Theme</label>
+              <select id="pdf-cfg-theme">
+                <option value="classic">Classic Grey + Yellow Highlights</option>
+                <option value="mono">Strict Black & White (No Shading)</option>
+                <option value="corporate">Corporate Navy Header</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#111827; border:1px solid #1f2937; border-radius:10px; padding:12px; margin-bottom:12px;">
+            <label style="color:#38bdf8; margin-bottom:6px;">Add New Custom Columns Into PDF Table (Type Column Name & Click Add)</label>
+            <div class="flex-wrap">
+              <input id="new-pdf-col-name" type="text" placeholder="Type column header (e.g. Part No., Qty, Unit Price, Remarks)" style="width: 260px;" />
+              <select id="new-pdf-col-source" style="width: 210px;">
+                <option value="manual">Editable Per Row (Custom Text)</option>
+                <option value="qty">Auto-Fill Row Quantity (Qty)</option>
+                <option value="unitPrice">Auto-Fill Unit Price</option>
+                <option value="category">Auto-Fill Maintenance Category</option>
+              </select>
+              <select id="new-pdf-col-align" style="width: 130px;">
+                <option value="center">Align: Center</option>
+                <option value="left">Align: Left</option>
+                <option value="right">Align: Right</option>
+              </select>
+              <button id="btn-add-pdf-col" type="button" class="btn btn-amber">+ Add Column to PDF</button>
+            </div>
+            <div id="pdf-custom-cols-list" class="flex-wrap" style="margin-top: 8px;"></div>
+          </div>
+
+          <div class="flex-wrap" style="padding: 10px; background: #111827; border-radius: 9px; border: 1px solid #1f2937; gap: 14px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-rownum" type="checkbox" style="width:14px; height:14px;" /> Show Row Numbers (1, 2...)
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-breakdown" type="checkbox" style="width:14px; height:14px;" /> Show Qty × Unit Price Breakdown
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-supplier" type="checkbox" style="width:14px; height:14px;" /> Show Supplier Column
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-alloc" type="checkbox" style="width:14px; height:14px;" /> Show Site/Yard Column
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-subtotals" type="checkbox" style="width:14px; height:14px;" /> Show Site & Yard Subtotals
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:#e5e7eb;">
+              <input id="pdf-chk-signatures" type="checkbox" style="width:14px; height:14px;" /> Show Signature Lines
+            </label>
+          </div>
+
+          <div class="pdf-preview-wrapper">
+            <div style="font-size:11px; font-weight:700; color:#374151; margin-bottom:8px; text-transform:uppercase;">Live PDF Print Preview</div>
+            <div id="pdf-live-preview-sheet" class="pdf-paper-sheet"></div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <div><label>Date</label><input id="meta-date" type="date" /></div>
+          <div><label>Work Order / Service No.</label><input id="meta-wo" type="text" /></div>
+          <div><label>Last Site</label><input id="meta-site" type="text" /></div>
+          <div><label>Equipment / Model</label><input id="meta-model" type="text" /></div>
+          <div><label>Engine Hour</label><input id="meta-hours" type="text" placeholder="e.g. 4,520 hrs" /></div>
+          <div><label>Unit Number</label><input id="meta-unit" type="text" /></div>
+          <div>
+            <label>Order Category (Form Checkbox)</label>
+            <select id="meta-cat">
+              <option value="Preventive Maintainance">Preventive Maintainance</option>
+              <option value="Corrective Maintainance">Corrective Maintainance</option>
+              <option value="Property Damage">Property Damage</option>
+              <option value="Modification">Modification</option>
+            </select>
+          </div>
+          <div>
+            <label>Priority (P1 - P4)</label>
+            <select id="meta-priority">
+              <option value="P1">P1 Urgent</option>
+              <option value="P2">P2 - 7 Days</option>
+              <option value="P3">P3 7-30 Days</option>
+              <option value="P4">P4 30-60 Days</option>
+            </select>
+          </div>
+          <div style="grid-column: span 2;"><label>Problem / Scope Summary</label><input id="meta-problem" type="text" /></div>
+          <div><label>Start Date</label><input id="meta-start" type="date" /></div>
+          <div><label>Finish Date</label><input id="meta-finish" type="date" /></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="est-rows-thead"></thead>
+            <tbody id="est-rows-tbody"></tbody>
+            <tfoot id="est-rows-tfoot"></tfoot>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div><label>Prepared by:</label><input id="meta-prepared" type="text" /></div>
+          <div><label>Approved by (HOD / Management):</label><input id="meta-approved" type="text" placeholder="Leave blank for physical signature or enter name" /></div>
+        </div>
+
+        <div class="flex-between" style="margin-top: 14px;">
+          <button id="btn-add-row" type="button" class="btn btn-dark">+ Add Next Part Row</button>
+          <div class="flex-wrap">
+            <button id="btn-save-est" type="button" class="btn btn-sky">Save Record (<span id="est-ref-label">EST-2026-001</span>)</button>
+            <button id="btn-export-xlsx" type="button" class="btn btn-dark" style="color:#10b981;">Download End Order Excel (.xlsx)</button>
+            <button id="btn-print-pdf" type="button" class="btn btn-emerald">Print / Save End Order PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="saved-est-card" class="card hidden">
+        <h2>Saved Past Estimation Records (Click to Load & Update)</h2>
+        <div class="sub" style="margin:6px 0 12px;">Filter saved records by recorded engine-hour reading and total parts quantity used in each record.</div>
+        <div class="grid-4" style="padding:12px; background:#060911; border:1px solid #1f2937; border-radius:10px; margin-bottom:12px;">
+          <div><label for="saved-hours-min">Engine Hours From</label><input id="saved-hours-min" type="number" min="0" placeholder="e.g. 1000" /></div>
+          <div><label for="saved-hours-max">Engine Hours To</label><input id="saved-hours-max" type="number" min="0" placeholder="e.g. 2000" /></div>
+          <div><label for="saved-parts-min">Minimum Parts Quantity</label><input id="saved-parts-min" type="number" min="0" placeholder="e.g. 1" /></div>
+          <div><label for="saved-parts-max">Maximum Parts Quantity</label><input id="saved-parts-max" type="number" min="0" placeholder="e.g. 20" /></div>
+          <div style="display:flex; align-items:flex-end;"><button id="btn-clear-saved-filters" type="button" class="btn btn-dark" style="width:100%; justify-content:center;">Clear Hour / Parts Filters</button></div>
+        </div>
+        <div id="saved-est-filter-summary" class="sub" style="margin-bottom:8px;"></div>
+        <div id="saved-est-list" class="flex-wrap" style="margin-top: 8px;"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 2 -->
+    <div id="view-consolidation" class="hidden">
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="card" style="margin:0;"><div class="sub">MASTER EST. COST (SGD)</div><div id="kpi-est" class="text-amber" style="font-size:22px; margin-top:4px;">$0.00</div></div>
+        <div class="card" style="margin:0;"><div class="sub">ACTUAL SPENT (SGD)</div><div id="kpi-act" class="text-emerald" style="font-size:22px; margin-top:4px;">$0.00</div></div>
+        <div class="card" style="margin:0;"><div class="sub">REMAINING BALANCE</div><div id="kpi-rem" class="text-sky" style="font-size:22px; margin-top:4px;">$0.00</div></div>
+        <div class="card" style="margin:0;"><div class="sub">INDEXED COMPONENT QTY</div><div id="kpi-qty" style="font-size:22px; font-weight:700; margin-top:4px;">0</div></div>
+      </div>
+
+      <div id="audit-list" style="margin-bottom: 18px;"></div>
+
+      <div class="card flex-between">
+        <div class="flex-wrap">
+          <button id="btn-view-summary" type="button" class="btn btn-amber">Repair Summary (1:1)</button>
+          <button id="btn-view-parts" type="button" class="btn btn-dark">All Receipt Parts</button>
+        </div>
+        <input id="ledger-search" type="text" placeholder="Search equipment, part description, or file..." style="max-width: 320px;" />
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Source File</th>
+                <th>Equipment / Tab</th>
+                <th>Description</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">Unit Price</th>
+                <th class="text-right">Est. Total</th>
+                <th class="text-right">Actual Spent</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'KellerWorkshopHub_v13';
+      var IDB_NAME = 'KellerWorkshopHubDB';
+      var IDB_STORE = 'workspaceState';
+
+      var CATEGORIES = [
+        'Preventive Maintainance',
+        'Corrective Maintainance',
+        'Property Damage',
+        'Modification'
+      ];
+
+      var DEFAULT_PDF_CONFIG = {
+        docTitle: 'Repair Estimation',
+        companyHeader: '',
+        footerCode: 'ASE-OE-FM-1013-SGP  Rev: 0_2 Oct 2017',
+        currencyLabel: 'SGD',
+        paperSize: 'A4 portrait',
+        density: 'standard',
+        minRows: 18,
+        theme: 'classic',
+        showRowNumbers: true,
+        showUnitBreakdown: true,
+        showSupplier: true,
+        showAllocation: true,
+        showSubtotals: true,
+        showSignatures: true,
+        customColumns: []
+      };
+
+      var DEFAULT_CATALOG = {
+        C6: {
+          parts: [
+            { id: 'c6-1', name: 'Sliding Bearing (Mast Assembly)', supplier: 'SLH', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 4, unitPrice: 70.00 },
+            { id: 'c6-2', name: 'Mast Chain (SLH Heavy Duty)', supplier: 'SLH', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 2, unitPrice: 350.00 },
+            { id: 'c6-3', name: 'Hydraulic Oil Seal Kit (TE 70x90x10)', supplier: 'Hydro', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 2, unitPrice: 38.00 },
+            { id: 'c6-4', name: 'Return Filter & O-Ring Service Set', supplier: 'Inventory', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 1, unitPrice: 145.00 },
+            { id: 'c6-5', name: 'Rotary Head Bearing & Octagon Shaft', supplier: 'YWH', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 1850.00 },
+            { id: 'c6-6', name: 'Wire Rope Winch Cable (26mm)', supplier: 'Kianon', allocation: 'Site', category: 'Corrective Maintainance', defaultQty: 2, unitPrice: 480.00 },
+            { id: 'c6-7', name: 'T20 EP Rotary Compression Spring', supplier: 'YWH', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 4, unitPrice: 95.00 },
+            { id: 'c6-8', name: 'Remote Control Transmitter Housing', supplier: 'D&G', allocation: 'Site', category: 'Property Damage', defaultQty: 1, unitPrice: 752.00 },
+            { id: 'c6-9', name: 'Hydraulic Hose Guard & Clamp Bracket', supplier: 'YWH', allocation: 'Site', category: 'Property Damage', defaultQty: 3, unitPrice: 120.00 },
+            { id: 'c6-10', name: 'Preventer Jaw Clamp (Hardened 4140)', supplier: 'YWH', allocation: 'Site', category: 'Modification', defaultQty: 2, unitPrice: 410.00 },
+            { id: 'c6-11', name: 'Auxiliary Sensor Wiring Harness Mod', supplier: 'Keller Elec', allocation: 'Yard', category: 'Modification', defaultQty: 1, unitPrice: 320.00 }
+          ],
+          presets: [
+            { code: 'C6 P1', title: 'Standard Mast & Seal Service', category: 'Preventive Maintainance', priority: 'P2', partIds: ['c6-1', 'c6-2', 'c6-3', 'c6-4'] },
+            { code: 'C6 P2', title: 'Rotary & Winch Overhaul', category: 'Corrective Maintainance', priority: 'P1', partIds: ['c6-5', 'c6-6', 'c6-7', 'c6-1'] },
+            { code: 'C6 P3', title: 'Full Yard Re-Mobilisation Package', category: 'Modification', priority: 'P3', partIds: ['c6-1', 'c6-2', 'c6-3', 'c6-5', 'c6-6', 'c6-10', 'c6-11'] }
+          ]
+        },
+        Hutte: {
+          parts: [
+            { id: 'hut-1', name: 'Hutte Feed Cylinder Seal Kit', supplier: 'Hydro', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 2, unitPrice: 165.00 },
+            { id: 'hut-2', name: 'Mast Guide Wear Pad Set (UHMWPE)', supplier: 'YWH', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 6, unitPrice: 85.00 },
+            { id: 'hut-3', name: 'Hydraulic Pilot Filter Element', supplier: 'Inventory', allocation: 'Site', category: 'Preventive Maintainance', defaultQty: 2, unitPrice: 110.00 },
+            { id: 'hut-4', name: 'Auto-Greasing Cartridge & Line Fittings', supplier: 'SLH', allocation: 'Site', category: 'Preventive Maintainance', defaultQty: 4, unitPrice: 45.00 },
+            { id: 'hut-5', name: 'Hutte Rod Manipulator Gripper Jaw', supplier: 'YWH', allocation: 'Site', category: 'Corrective Maintainance', defaultQty: 2, unitPrice: 400.00 },
+            { id: 'hut-6', name: 'Double Clamp Holder Cylinder & Pin', supplier: 'YWH', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 1250.00 },
+            { id: 'hut-7', name: 'Drifter Rotary Gearbox Bearing Set', supplier: 'Kianho', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 1680.00 },
+            { id: 'hut-8', name: 'Control Console Joystick & Boot Replacement', supplier: 'D&G', allocation: 'Site', category: 'Property Damage', defaultQty: 1, unitPrice: 640.00 },
+            { id: 'hut-9', name: 'Side Canopy Cover & Latch Assembly', supplier: 'Chuan Teng', allocation: 'Yard', category: 'Property Damage', defaultQty: 1, unitPrice: 520.00 },
+            { id: 'hut-10', name: 'M5 Datalogger Pressure Transducer Kit', supplier: 'Keller Elec', allocation: 'Yard', category: 'Modification', defaultQty: 2, unitPrice: 390.00 },
+            { id: 'hut-11', name: 'Aux Hydraulic Diverter Valve Retrofit', supplier: 'Hydro', allocation: 'Yard', category: 'Modification', defaultQty: 1, unitPrice: 880.00 }
+          ],
+          presets: [
+            { code: 'Hutte P1', title: 'Mast & Hydraulic Service Kit', category: 'Preventive Maintainance', priority: 'P2', partIds: ['hut-1', 'hut-2', 'hut-3', 'hut-4'] },
+            { code: 'Hutte P2', title: 'Rod Manipulator & Clamp Overhaul', category: 'Corrective Maintainance', priority: 'P1', partIds: ['hut-5', 'hut-6', 'hut-7', 'hut-2'] },
+            { code: 'Hutte P3', title: 'Datalogger & Valve Retrofit', category: 'Modification', priority: 'P3', partIds: ['hut-10', 'hut-11', 'hut-3'] }
+          ]
+        },
+        XCMG: {
+          parts: [
+            { id: 'xcmg-1', name: 'XCMG Kelly Bar Shock Absorber Spring', supplier: 'YWH', allocation: 'Site', category: 'Preventive Maintainance', defaultQty: 4, unitPrice: 190.00 },
+            { id: 'xcmg-2', name: 'Main Winch Wire Rope (32mm Non-Rotating)', supplier: 'Kianon', allocation: 'Site', category: 'Preventive Maintainance', defaultQty: 1, unitPrice: 1450.00 },
+            { id: 'xcmg-3', name: 'Rotary Drive Oil Cooler & Filter Pack', supplier: 'Inventory', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 1, unitPrice: 420.00 },
+            { id: 'xcmg-4', name: 'Track Roller & Idler Seal Assembly', supplier: 'SLH', allocation: 'Yard', category: 'Preventive Maintainance', defaultQty: 4, unitPrice: 135.00 },
+            { id: 'xcmg-5', name: 'Crowd Cylinder Piston & Seal Overhaul', supplier: 'Hydro', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 1920.00 },
+            { id: 'xcmg-6', name: 'Rotary Drive Planet Gear & Bearing Set', supplier: 'Kianho', allocation: 'Yard', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 2450.00 },
+            { id: 'xcmg-7', name: 'Depth Encoder & Proximity Sensor Module', supplier: 'Keller Elec', allocation: 'Site', category: 'Corrective Maintainance', defaultQty: 1, unitPrice: 680.00 },
+            { id: 'xcmg-8', name: 'Cab Tempered Glass & Wiper Motor Kit', supplier: 'Chuan Teng', allocation: 'Site', category: 'Property Damage', defaultQty: 1, unitPrice: 790.00 },
+            { id: 'xcmg-9', name: 'Rear Counterweight Guard Rail Repair', supplier: 'YWH', allocation: 'Yard', category: 'Property Damage', defaultQty: 1, unitPrice: 550.00 },
+            { id: 'xcmg-10', name: 'Casing Oscillator Hydraulic Coupler Mod', supplier: 'Hydro', allocation: 'Site', category: 'Modification', defaultQty: 2, unitPrice: 460.00 },
+            { id: 'xcmg-11', name: 'External Emergency Stop & Beacon Wiring', supplier: 'Keller Elec', allocation: 'Yard', category: 'Modification', defaultQty: 1, unitPrice: 310.00 }
+          ],
+          presets: [
+            { code: 'XCMG P1', title: 'Preventive Undercarriage & Kelly Service', category: 'Preventive Maintainance', priority: 'P2', partIds: ['xcmg-1', 'xcmg-2', 'xcmg-3', 'xcmg-4'] },
+            { code: 'XCMG P2', title: 'Rotary Drive & Crowd Cylinder Rebuild', category: 'Corrective Maintainance', priority: 'P1', partIds: ['xcmg-5', 'xcmg-6', 'xcmg-7', 'xcmg-1', 'xcmg-3'] },
+            { code: 'XCMG P3', title: 'Safety Beacon & Oscillator Mod', category: 'Modification', priority: 'P3', partIds: ['xcmg-10', 'xcmg-11', 'xcmg-7'] }
+          ]
+        }
+      };
+
+      var state = {
+        activeTab: 'ESTIMATOR',
+        catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
+        pdfConfig: JSON.parse(JSON.stringify(DEFAULT_PDF_CONFIG)),
+        selectedMachine: 'C6',
+        selectedPresetIndex: 0,
+        activeCatFilter: 'ALL',
+        orderMeta: {
+          estNumber: 'EST-2026-001',
+          date: new Date().toISOString().slice(0, 10),
+          lastSite: 'J101',
+          equipmentModel: 'C6XP2',
+          engineHour: '',
+          unitNumber: 'C6-02',
+          workOrderNo: '14956',
+          problem: 'Routine mast bearing, chain & hydraulic seal overhaul prior to mobilisation',
+          startDate: new Date().toISOString().slice(0, 10),
+          finishDate: '',
+          category: 'Preventive Maintainance',
+          priority: 'P2',
+          preparedBy: 'Workshop Maintenance Team',
+          approvedBy: ''
+        },
+        estRows: [
+          { rowId: 1, partId: 'c6-1', customName: '', supplier: 'SLH', allocation: 'Yard', category: 'Preventive Maintainance', qty: 4, unitPrice: 70.00, customCols: {} },
+          { rowId: 2, partId: 'c6-2', customName: '', supplier: 'SLH', allocation: 'Yard', category: 'Preventive Maintainance', qty: 2, unitPrice: 350.00, customCols: {} },
+          { rowId: 3, partId: 'c6-6', customName: '', supplier: 'Kianon', allocation: 'Site', category: 'Corrective Maintainance', qty: 1, unitPrice: 480.00, customCols: {} }
+        ],
+        savedEstimations: [],
+        partsData: [],
+        uploadedFiles: [],
+        auditReports: [],
+        ledgerViewMode: 'SUMMARY',
+        searchQuery: '',
+        presetSubtitleFilter: '',
+        presetCategoryFilter: 'ALL',
+        savedHoursMin: '',
+        savedHoursMax: '',
+        savedPartsMin: '',
+        savedPartsMax: ''
+      };
+
+      function openWorkspaceDB() {
+        return new Promise(function (resolve, reject) {
+          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          var settled = false;
+          var timer = setTimeout(function () {
+            if (!settled) {
+              settled = true;
+              reject(new Error('IndexedDB timeout'));
+            }
+          }, 300);
+
+          try {
+            var req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = function () {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                resolve(req.result);
+              }
+            };
+            req.onerror = function () {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                reject(req.error);
+              }
+            };
+            req.onblocked = function () {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                reject(new Error('IndexedDB blocked'));
+              }
+            };
+          } catch (err) {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              reject(err);
+            }
+          }
+        });
+      }
+
+      function applyLoadedState(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+        state = Object.assign({}, state, parsed);
+        state.catalog = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_CATALOG)), parsed.catalog || {});
+        state.orderMeta = Object.assign({}, state.orderMeta, parsed.orderMeta || {});
+        state.pdfConfig = Object.assign({}, DEFAULT_PDF_CONFIG, parsed.pdfConfig || {});
+        if (!Array.isArray(state.pdfConfig.customColumns)) state.pdfConfig.customColumns = [];
+        if (!Array.isArray(state.uploadedFiles)) state.uploadedFiles = [];
+        if (!Array.isArray(state.partsData)) state.partsData = [];
+        if (!Array.isArray(state.auditReports)) state.auditReports = [];
+        if (!Array.isArray(state.savedEstimations)) state.savedEstimations = [];
+      }
+
+      function loadFromLocalStorageFallback() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) applyLoadedState(JSON.parse(raw));
+        } catch (e) {}
+      }
+
+      function loadStateFromStorage() {
+        return openWorkspaceDB().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction(IDB_STORE, 'readonly');
+              var store = tx.objectStore(IDB_STORE);
+              var getReq = store.get(STORAGE_KEY);
+              getReq.onsuccess = function () {
+                if (getReq.result) {
+                  applyLoadedState(getReq.result);
+                } else {
+                  loadFromLocalStorageFallback();
+                }
+                resolve();
+              };
+              getReq.onerror = function () {
+                loadFromLocalStorageFallback();
+                resolve();
+              };
+            } catch (e) {
+              loadFromLocalStorageFallback();
+              resolve();
+            }
+          });
+        }).catch(function () {
+          loadFromLocalStorageFallback();
+        });
+      }
+
+      function saveState() {
+        var snapshot = JSON.parse(JSON.stringify(state));
+        openWorkspaceDB().then(function (db) {
+          try {
+            var tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(snapshot, STORAGE_KEY);
+          } catch (e) {}
+        }).catch(function () {});
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+        } catch (e) {}
+      }
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) {
+        return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function showToast(msg) {
+        var box = $('toast-box');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(box._t);
+        box._t = setTimeout(function () { box.classList.add('hidden'); }, 3400);
+      }
+
+      function ensureXLSX(callback) {
+        if (window.XLSX) return callback(window.XLSX);
+        showToast('Loading Excel engine...');
+        var s = document.createElement('script');
+        s.src = 'https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js';
+        s.onload = function () { callback(window.XLSX); };
+        s.onerror = function () { showToast('Network blocked SheetJS CDN. Use JSON backup or Print PDF.'); };
+        document.head.appendChild(s);
+      }
+
+      function classifyCategory(text) {
+        var t = String(text || '').toLowerCase();
+        if (/mod|retrofit|upgrade|convert|fabrication/.test(t)) return 'Modification';
+        if (/damage|broken|bent|crack|leakage|collision/.test(t)) return 'Property Damage';
+        if (/service|maintenance|seal|filter|oil|bearing|chain|grease/.test(t)) return 'Preventive Maintainance';
+        return 'Corrective Maintainance';
+      }
+
+      function matchTabToExistingMachine(tabName, fallbackMachine) {
+        var low = String(tabName || '').toLowerCase().trim();
+        var keys = Object.keys(state.catalog);
+
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var kLow = k.toLowerCase();
+          if (low === kLow || low.indexOf(kLow) === 0 || low.indexOf(kLow + ' ') !== -1 || low.indexOf(kLow + '(') !== -1) {
+            return k;
+          }
+        }
+
+        if (state.catalog['C6'] && /xp1|preventer|rotary|c6/.test(low)) return 'C6';
+        if (state.catalog['Hutte'] && /hutte|hbr|e612|ez_|ez\s/.test(low)) return 'Hutte';
+        if (state.catalog['XCMG'] && /xcmg|kelly|depth\s*sensor/.test(low)) return 'XCMG';
+
+        return fallbackMachine || keys[0] || 'C6';
+      }
+
+      function resolveDesc(row) {
+        if (row.partId === '__CUSTOM__') return (row.customName || '').trim();
+        var machine = state.catalog[state.selectedMachine] || { parts: [] };
+        var found = machine.parts.find(function (p) { return p.id === row.partId; });
+        return found ? found.name : '';
+      }
+
+      function getCustomColCellValue(row, col) {
+        if (col.source === 'qty') return String(Number(row.qty) || 1);
+        if (col.source === 'unitPrice') return fmt(row.unitPrice);
+        if (col.source === 'category') return row.category || '';
+        return (row.customCols && row.customCols[col.id]) ? row.customCols[col.id] : '';
+      }
+
+      function applyPresetByIndex(idx) {
+        var cur = state.catalog[state.selectedMachine];
+        if (!cur || !cur.presets || !cur.presets[idx]) return;
+        var preset = cur.presets[idx];
+        state.selectedPresetIndex = idx;
+
+        if (Array.isArray(preset.savedRows) && preset.savedRows.length > 0) {
+          state.estRows = preset.savedRows.map(function (r, rIdx) {
+            return Object.assign({}, r, { rowId: rIdx + 1, customCols: r.customCols || {} });
+          });
+        } else {
+          state.estRows = (preset.partIds || []).map(function (pid, rIdx) {
+            var p = cur.parts.find(function (x) { return x.id === pid; });
+            return p ? {
+              rowId: rIdx + 1,
+              partId: p.id,
+              customName: '',
+              supplier: p.supplier || 'YWH',
+              allocation: p.allocation || 'Yard',
+              category: p.category,
+              qty: p.defaultQty || 1,
+              unitPrice: p.unitPrice || 0,
+              customCols: {}
+            } : null;
+          }).filter(Boolean);
+        }
+
+        if (state.estRows.length === 0) {
+          state.estRows = [{
+            rowId: 1, partId: '', customName: '', supplier: 'YWH', allocation: 'Yard',
+            category: preset.category || 'Preventive Maintainance', qty: 1, unitPrice: 0, customCols: {}
+          }];
+        }
+
+        state.orderMeta.category = preset.category || state.orderMeta.category;
+        state.orderMeta.priority = preset.priority || state.orderMeta.priority;
+        showToast('Loaded ' + state.selectedMachine + ' preset: ' + preset.code);
+        render();
+      }
+
+      function updateLiveTotals() {
+        var siteTotal = 0, yardTotal = 0;
+        var catTotals = {};
+        CATEGORIES.forEach(function (c) { catTotals[c] = 0; });
+
+        state.estRows.forEach(function (r) {
+          var line = (Number(r.qty) || 0) * (Number(r.unitPrice) || 0);
+          if (r.allocation === 'Site') siteTotal += line;
+          else yardTotal += line;
+          catTotals[r.category] = (catTotals[r.category] || 0) + line;
+
+          var cell = document.querySelector('[data-line-cost="' + r.rowId + '"]');
+          if (cell) cell.textContent = fmt(line);
+        });
+
+        var grandTotal = siteTotal + yardTotal;
+        var sEl = $('foot-site-total');
+        var yEl = $('foot-yard-total');
+        var gEl = $('foot-grand-total');
+        if (sEl) sEl.textContent = fmt(siteTotal);
+        if (yEl) yEl.textContent = fmt(yardTotal);
+        if (gEl) gEl.textContent = fmt(grandTotal);
+
+        var allValEl = document.querySelector('[data-cat-val="ALL"]');
+        if (allValEl) allValEl.textContent = fmt(grandTotal);
+        CATEGORIES.forEach(function (c) {
+          var el = document.querySelector('[data-cat-val="' + c + '"]');
+          if (el) el.textContent = fmt(catTotals[c] || 0);
+        });
+
+        renderPrintSheet();
+        saveState();
+      }
+
+      function renderTabMapper() {
+        var body = $('tab-mapper-body');
+        if (!body) return;
+        var machineKeys = Object.keys(state.catalog);
+        var importedList = [];
+
+        machineKeys.forEach(function (mKey) {
+          (state.catalog[mKey].presets || []).forEach(function (pr, pIdx) {
+            if (pr.isImportedExcel) {
+              importedList.push({ machine: mKey, index: pIdx, preset: pr });
+            }
+          });
+        });
+
+        if (importedList.length === 0) {
+          body.innerHTML = '<div class="sub">No imported Excel presets yet. Upload your Excel tracker above and its tabs will automatically appear inside each machine\'s right-side Preset dropdown.</div>';
+          return;
+        }
+
+        body.innerHTML = '<div class="table-wrap" style="max-height:260px; overflow-y:auto;"><table>' +
+          '<thead><tr><th>Imported Excel Sheet Preset</th><th>Items</th><th style="width:220px;">Assigned Machine</th></tr></thead>' +
+          '<tbody>' +
+          importedList.map(function (item) {
+            var count = (item.preset.partIds || []).length;
+            return '<tr>' +
+              '<td><strong>' + item.preset.code + '</strong> <span class="sub">(' + (item.preset.sourceFile || '') + ')</span></td>' +
+              '<td>' + count + ' parts</td>' +
+              '<td><select data-remap-machine="' + item.machine + '" data-remap-idx="' + item.index + '">' +
+                machineKeys.map(function (mk) {
+                  return '<option value="' + mk + '" ' + (mk === item.machine ? 'selected' : '') + '>' + mk + '</option>';
+                }).join('') +
+              '</select></td>' +
+            '</tr>';
+          }).join('') +
+          '</tbody></table></div>';
+      }
+
+      function renderCustomColumnsManager() {
+        var cols = state.pdfConfig.customColumns || [];
+        var listEl = $('pdf-custom-cols-list');
+        if (!listEl) return;
+
+        if (cols.length === 0) {
+          listEl.innerHTML = '<span class="sub">No custom columns added yet. Type a column name above and click "+ Add Column to PDF".</span>';
+          return;
+        }
+
+        listEl.innerHTML = cols.map(function (c, idx) {
+          var srcTag = c.source === 'qty' ? 'Auto: Qty'
+            : c.source === 'unitPrice' ? 'Auto: Unit Price'
+            : c.source === 'category' ? 'Auto: Category'
+            : 'Editable Text';
+          return '<div class="custom-col-pill">' +
+            '<span>' + c.label + ' <span style="opacity:0.75; font-weight:400;">(' + srcTag + ')</span></span>' +
+            (idx > 0 ? '<button type="button" class="pill-mini-btn" title="Move Left" data-pdf-col-left="' + idx + '">◀</button>' : '') +
+            (idx < cols.length - 1 ? '<button type="button" class="pill-mini-btn" title="Move Right" data-pdf-col-right="' + idx + '">▶</button>' : '') +
+            '<button type="button" class="pill-mini-btn del" title="Remove Column" data-pdf-col-del="' + idx + '">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderPriceManager() {
+        var curMachine = state.catalog[state.selectedMachine] || { parts: [] };
+        $('price-mgr-tbody').innerHTML = curMachine.parts.map(function (p) {
+          return '<tr>' +
+            '<td><input type="text" data-lib-edit-name="' + p.id + '" value="' + p.name.replace(/"/g, '"') + '" /></td>' +
+            '<td><select data-lib-edit-cat="' + p.id + '">' +
+              CATEGORIES.map(function (c) {
+                return '<option value="' + c + '" ' + (p.category === c ? 'selected' : '') + '>' + c + '</option>';
+              }).join('') +
+            '</select></td>' +
+            '<td><input type="text" data-lib-edit-sup="' + p.id + '" value="' + (p.supplier || '').replace(/"/g, '"') + '" /></td>' +
+            '<td><select data-lib-edit-alloc="' + p.id + '">' +
+              '<option value="Yard" ' + (p.allocation === 'Yard' ? 'selected' : '') + '>Yard</option>' +
+              '<option value="Site" ' + (p.allocation === 'Site' ? 'selected' : '') + '>Site</option>' +
+            '</select></td>' +
+            '<td><input type="number" step="0.01" class="text-right" data-lib-edit-price="' + p.id + '" value="' + p.unitPrice + '" /></td>' +
+            '<td style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:4px 8px;" data-lib-del-id="' + p.id + '">✕</button></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderPresetChecklist() {
+        var curMachine = state.catalog[state.selectedMachine] || { parts: [] };
+        $('preset-parts-checklist').innerHTML = curMachine.parts.length === 0
+          ? '<span class="sub">No parts saved under ' + state.selectedMachine + ' yet. Click "+ Add Part to ' + state.selectedMachine + '" first.</span>'
+          : curMachine.parts.map(function (p) {
+              return '<label class="check-item">' +
+                '<input type="checkbox" class="preset-part-chk" value="' + p.id + '" />' +
+                '<span><strong>' + p.name + '</strong><br><span class="sub">' + p.category + ' • ' + fmt(p.unitPrice) + '</span></span>' +
+              '</label>';
+            }).join('');
+      }
+
+      function buildPrintHtml() {
+        var m = state.orderMeta;
+        var cfg = state.pdfConfig;
+        var cur = (cfg.currencyLabel || 'SGD').trim();
+        var customCols = Array.isArray(cfg.customColumns) ? cfg.customColumns : [];
+
+        var fontSize = cfg.density === 'compact' ? '9.5px' : cfg.density === 'spacious' ? '12.5px' : '11px';
+        var cellPad = cfg.density === 'compact' ? '3px 5px' : cfg.density === 'spacious' ? '6px 8px' : '4px 6px';
+        var blankH = cfg.density === 'compact' ? '17px' : cfg.density === 'spacious' ? '26px' : '21px';
+        var titleSize = cfg.density === 'compact' ? '15px' : cfg.density === 'spacious' ? '20px' : '18px';
+
+        var titleBg = '#f3f4f6', titleColor = '#000';
+        var hdrBg = '#e5e7eb', hdrColor = '#000';
+        var chkBg = '#fde68a';
+
+        if (cfg.theme === 'mono') {
+          titleBg = '#ffffff'; hdrBg = '#ffffff'; chkBg = '#ffffff';
+        } else if (cfg.theme === 'corporate') {
+          titleBg = '#1e3a8a'; titleColor = '#ffffff';
+          hdrBg = '#dbeafe'; hdrColor = '#1e3a8a';
+          chkBg = '#fef08a';
+        }
+
+        var totalGridCols = 7 + customCols.length;
+        var descSpan = 4 + (cfg.showSupplier ? 0 : 1) + (cfg.showAllocation ? 0 : 1);
+
+        var customWidthEach = customCols.length > 0 ? Math.max(8, Math.min(12, Math.floor(28 / customCols.length))) : 0;
+        var usedWidth = (cfg.showSupplier ? 11 : 0) + (cfg.showAllocation ? 12 : 0) + 14 + (customWidthEach * customCols.length);
+        var remWidth = Math.max(30, 100 - usedWidth);
+        var w1 = Math.floor(remWidth / 4);
+        var w4 = remWidth - (w1 * 3);
+
+        var colGroupHtml = '<colgroup>' +
+          '<col style="width:' + w1 + '%">' +
+          '<col style="width:' + w1 + '%">' +
+          '<col style="width:' + w1 + '%">' +
+          '<col style="width:' + w4 + '%">' +
+          customCols.map(function () { return '<col style="width:' + customWidthEach + '%">'; }).join('') +
+          (cfg.showSupplier ? '<col style="width:11%">' : '') +
+          (cfg.showAllocation ? '<col style="width:12%">' : '') +
+          '<col style="width:14%">' +
+        '</colgroup>';
+
+        var siteTotal = 0, yardTotal = 0;
+        var lines = [];
+
+        state.estRows.forEach(function (r) {
+          var desc = resolveDesc(r);
+          if (!desc) return;
+          var qty = Number(r.qty) || 1;
+          var unit = Number(r.unitPrice) || 0;
+          var cost = qty * unit;
+          if (r.allocation === 'Site') siteTotal += cost;
+          else yardTotal += cost;
+
+          var labelText = (cfg.showUnitBreakdown && qty > 1)
+            ? desc + ' (Qty: ' + qty + ' x ' + fmt(unit) + ')'
+            : (qty > 1 ? desc + ' (Qty: ' + qty + ')' : desc);
+
+          lines.push({
+            rowObj: r,
+            desc: labelText,
+            supplier: r.supplier || '-',
+            alloc: r.allocation || 'Yard',
+            cost: cost
+          });
+        });
+
+        var minRows = Math.max(5, Math.min(35, Number(cfg.minRows) || 18));
+        while (lines.length < minRows) lines.push(null);
+
+        var rowsHtml = lines.map(function (item, i) {
+          if (!item) {
+            return '<tr style="height:' + blankH + ';">' +
+              '<td colspan="' + descSpan + '" style="padding:' + cellPad + ';"></td>' +
+              customCols.map(function () { return '<td style="padding:' + cellPad + ';"></td>'; }).join('') +
+              (cfg.showSupplier ? '<td style="padding:' + cellPad + ';"></td>' : '') +
+              (cfg.showAllocation ? '<td style="padding:' + cellPad + ';"></td>' : '') +
+              '<td style="padding:' + cellPad + ';"></td>' +
+            '</tr>';
+          }
+          var prefix = cfg.showRowNumbers ? (i + 1) + '. ' : '';
+          var customTds = customCols.map(function (col) {
+            var val = getCustomColCellValue(item.rowObj, col);
+            return '<td style="text-align:' + (col.align || 'center') + '; padding:' + cellPad + ';">' + val + '</td>';
+          }).join('');
+
+          return '<tr>' +
+            '<td colspan="' + descSpan + '" style="padding:' + cellPad + ';">' + prefix + item.desc + '</td>' +
+            customTds +
+            (cfg.showSupplier ? '<td style="text-align:center; padding:' + cellPad + ';">' + item.supplier + '</td>' : '') +
+            (cfg.showAllocation ? '<td style="text-align:center; padding:' + cellPad + ';">' + item.alloc + '</td>' : '') +
+            '<td style="text-align:right; font-weight:700; padding:' + cellPad + ';">' + fmt(item.cost) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        var companyBanner = (cfg.companyHeader || '').trim()
+          ? '<tr><td colspan="' + totalGridCols + '" style="text-align:center; font-weight:700; font-size:12px; padding:' + cellPad + '; background:#fff;">' + cfg.companyHeader.trim() + '</td></tr>'
+          : '';
+
+        var subtotalsHtml = cfg.showSubtotals
+          ? '<tr><td colspan="' + (totalGridCols - 1) + '" style="text-align:right; font-weight:700; padding:' + cellPad + ';">Total Cost Pertaining to Site (' + cur + ')</td><td style="text-align:right; font-weight:700; padding:' + cellPad + ';">' + fmt(siteTotal) + '</td></tr>' +
+            '<tr><td colspan="' + (totalGridCols - 1) + '" style="text-align:right; font-weight:700; padding:' + cellPad + ';">Total Cost Pertaining to Yard (' + cur + ')</td><td style="text-align:right; font-weight:700; padding:' + cellPad + ';">' + fmt(yardTotal) + '</td></tr>'
+          : '';
+
+        var leftMetaSpan = 4 + customCols.length;
+        var leftSigSpan = 3 + Math.floor(customCols.length / 2);
+        var rightSigSpan = totalGridCols - leftSigSpan;
+
+        var sigsHtml = cfg.showSignatures
+          ? '<tr><td colspan="' + leftSigSpan + '" style="padding:' + cellPad + ';"><strong>Prepared by: </strong>' + m.preparedBy + '</td><td colspan="' + rightSigSpan + '" style="padding:' + cellPad + ';"><strong>Approved by: </strong>' + m.approvedBy + '</td></tr>' +
+            '<tr><td colspan="' + leftSigSpan + '" style="height:34px; padding:' + cellPad + ';"><strong>Signature: </strong></td><td colspan="' + rightSigSpan + '" style="height:34px; padding:' + cellPad + ';"><strong>Signature: </strong></td></tr>'
+          : '<tr><td colspan="' + leftSigSpan + '" style="padding:' + cellPad + ';"><strong>Prepared by: </strong>' + m.preparedBy + '</td><td colspan="' + rightSigSpan + '" style="padding:' + cellPad + ';"><strong>Approved by: </strong>' + m.approvedBy + '</td></tr>';
+
+        var customHeadersHtml = customCols.map(function (col) {
+          return '<th class="p-hdr" style="text-align:' + (col.align || 'center') + '; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">' + col.label + '</th>';
+        }).join('');
+
+        return '<table class="p-table" style="font-size:' + fontSize + ';">' +
+          colGroupHtml +
+          companyBanner +
+          '<tr><td colspan="' + totalGridCols + '" class="p-title" style="font-size:' + titleSize + '; padding:8px; background:' + titleBg + ' !important; color:' + titleColor + ' !important;">' + (cfg.docTitle || 'Repair Estimation') + '</td></tr>' +
+          '<tr>' +
+            '<td colspan="' + leftMetaSpan + '" style="padding:' + cellPad + ';"><strong>Date : </strong>' + m.date + '</td>' +
+            '<td class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Engine Hour</td>' +
+            '<td class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Unit Number</td>' +
+            '<td class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Work Order / Service No</td>' +
+          '</tr>' +
+          '<tr>' +
+            '<td colspan="' + leftMetaSpan + '" style="padding:' + cellPad + ';"><strong>Last Site : </strong>' + m.lastSite + '</td>' +
+            '<td rowspan="3" style="text-align:center; font-weight:700; padding:' + cellPad + ';">' + (m.engineHour || '-') + '</td>' +
+            '<td rowspan="3" style="text-align:center; font-weight:700; padding:' + cellPad + ';">' + (m.unitNumber || '-') + '</td>' +
+            '<td rowspan="3" style="text-align:center; font-weight:700; padding:' + cellPad + ';">' + (m.workOrderNo || m.estNumber) + '</td>' +
+          '</tr>' +
+          '<tr><td colspan="' + leftMetaSpan + '" style="padding:' + cellPad + ';"><strong>Equipment / Model : </strong>' + (m.equipmentModel || state.selectedMachine) + '</td></tr>' +
+          '<tr><td colspan="' + leftMetaSpan + '" style="padding:' + cellPad + ';"><strong>Problem : </strong>' + m.problem + '</td></tr>' +
+          '<tr><td colspan="' + totalGridCols + '" style="padding:' + cellPad + ';"><strong>Start : </strong>' + (m.startDate || '____________') + '        <strong>Finish : </strong>' + (m.finishDate || '____________') + '</td></tr>' +
+          '<tr>' +
+            '<td colspan="' + (3 + customCols.length) + '" class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Category</td>' +
+            '<td rowspan="2" class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Priority</td>' +
+            '<td rowspan="2" class="' + (m.priority === 'P1' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.priority === 'P1' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.priority === 'P1' ? '[X]' : '[ ]') + ' P1 Urgent</td>' +
+            '<td rowspan="2" class="' + (m.priority === 'P2' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.priority === 'P2' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.priority === 'P2' ? '[X]' : '[ ]') + ' P2 (-7 Days)</td>' +
+            '<td rowspan="2" class="' + (m.priority === 'P3' || m.priority === 'P4' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.priority === 'P3' || m.priority === 'P4' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.priority === 'P3' ? '[X] P3 7-30 Days' : m.priority === 'P4' ? '[X] P4 30-60 Days' : '[ ] P3 / P4') + '</td>' +
+          '</tr>' +
+          '<tr>' +
+            '<td colspan="' + (1 + customCols.length) + '" class="' + (m.category === 'Preventive Maintainance' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.category === 'Preventive Maintainance' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.category === 'Preventive Maintainance' ? '[X]' : '[ ]') + ' Preventive Maintainance</td>' +
+            '<td class="' + (m.category === 'Corrective Maintainance' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.category === 'Corrective Maintainance' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.category === 'Corrective Maintainance' ? '[X]' : '[ ]') + ' Corrective Maintainance</td>' +
+            '<td class="' + (m.category === 'Property Damage' || m.category === 'Modification' ? 'p-chk' : '') + '" style="text-align:center; padding:' + cellPad + '; ' + (m.category === 'Property Damage' || m.category === 'Modification' ? 'background:' + chkBg + ' !important;' : '') + '">' + (m.category === 'Modification' ? '[X] Modification' : m.category === 'Property Damage' ? '[X] Property Damage' : '[ ] Damage / Mod') + '</td>' +
+          '</tr>' +
+          '<tr>' +
+            '<th colspan="' + descSpan + '" class="p-hdr" style="text-align:left; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Task / Parts Description</th>' +
+            customHeadersHtml +
+            (cfg.showSupplier ? '<th class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Supplier</th>' : '') +
+            (cfg.showAllocation ? '<th class="p-hdr" style="text-align:center; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Site/Yard</th>' : '') +
+            '<th class="p-hdr" style="text-align:right; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Cost (' + cur + ')</th>' +
+          '</tr>' +
+          rowsHtml +
+          subtotalsHtml +
+          '<tr><td colspan="' + (totalGridCols - 1) + '" class="p-hdr" style="text-align:right; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">Grand Total Cost (' + cur + ')</td><td class="p-hdr" style="text-align:right; padding:' + cellPad + '; background:' + hdrBg + ' !important; color:' + hdrColor + ' !important;">' + fmt(siteTotal + yardTotal) + '</td></tr>' +
+          sigsHtml +
+          '<tr><td colspan="' + totalGridCols + '" style="border:none; padding-top:6px; font-size:9px; font-weight:700;">' + (cfg.footerCode || '') + '</td></tr>' +
+        '</table>';
+      }
+
+      function renderPrintSheet() {
+        var cfg = state.pdfConfig;
+        $('dynamic-print-page-style').textContent = '@page { size: ' + (cfg.paperSize || 'A4 portrait') + '; margin: 10mm; }';
+
+        var html = buildPrintHtml();
+        $('official-print-area').innerHTML = html;
+
+        var previewEl = $('pdf-live-preview-sheet');
+        if (previewEl) {
+          previewEl.style.maxWidth = cfg.paperSize === 'A4 landscape' ? '1080px' : '780px';
+          previewEl.innerHTML = html;
+        }
+      }
+
+      function syncPdfConfigInputs() {
+        var cfg = state.pdfConfig;
+        $('pdf-cfg-title').value = cfg.docTitle || '';
+        $('pdf-cfg-company').value = cfg.companyHeader || '';
+        $('pdf-cfg-footer').value = cfg.footerCode || '';
+        $('pdf-cfg-currency').value = cfg.currencyLabel || 'SGD';
+        $('pdf-cfg-paper').value = cfg.paperSize || 'A4 portrait';
+        $('pdf-cfg-density').value = cfg.density || 'standard';
+        $('pdf-cfg-minrows').value = cfg.minRows || 18;
+        $('pdf-cfg-theme').value = cfg.theme || 'classic';
+        $('pdf-chk-rownum').checked = !!cfg.showRowNumbers;
+        $('pdf-chk-breakdown').checked = !!cfg.showUnitBreakdown;
+        $('pdf-chk-supplier').checked = !!cfg.showSupplier;
+        $('pdf-chk-alloc').checked = !!cfg.showAllocation;
+        $('pdf-chk-subtotals').checked = !!cfg.showSubtotals;
+        $('pdf-chk-signatures').checked = !!cfg.showSignatures;
+        renderCustomColumnsManager();
+      }
+
+      function removeSingleUploadedFile(fileName) {
+        state.uploadedFiles = state.uploadedFiles.filter(function (f) { return f.name !== fileName; });
+        state.partsData = state.partsData.filter(function (p) { return p.sourceFile !== fileName; });
+        state.auditReports = state.auditReports.filter(function (a) { return a.fileName !== fileName; });
+
+        Object.keys(state.catalog).forEach(function (mKey) {
+          if (Array.isArray(state.catalog[mKey].presets)) {
+            state.catalog[mKey].presets = state.catalog[mKey].presets.filter(function (pr) {
+              return !(pr.isImportedExcel && pr.sourceFile === fileName);
+            });
+          }
+        });
+        state.selectedPresetIndex = 0;
+        showToast('Removed "' + fileName + '" from stored data.');
+        render();
+      }
+
+      function numericEngineHours(value) {
+        var match = String(value == null ? '' : value).replace(/,/g, '').match(/-?\\d+(?:\\.\\d+)?/);
+        return match ? Number(match[0]) : null;
+      }
+
+      function presetMatchesFilters(preset) {
+        var subtitle = String(preset.title || preset.subtitle || preset.code || '').toLowerCase();
+        var search = String(state.presetSubtitleFilter || '').trim().toLowerCase();
+        var categoryOk = state.presetCategoryFilter === 'ALL' || preset.category === state.presetCategoryFilter;
+        return categoryOk && (!search || subtitle.indexOf(search) !== -1);
+      }
+
+      function renderPresetOptions() {
+        var machine = state.catalog[state.selectedMachine] || { presets: [] };
+        var matches = (machine.presets || []).map(function (preset, index) {
+          return { preset: preset, index: index };
+        }).filter(function (item) { return presetMatchesFilters(item.preset); });
+        var presetSel = $('preset-select');
+        if (!matches.length) {
+          presetSel.innerHTML = '<option value="">-- No presets match these filters --</option>';
+          return;
+        }
+        if (!matches.some(function (item) { return item.index === state.selectedPresetIndex; })) state.selectedPresetIndex = matches[0].index;
+        presetSel.innerHTML = matches.map(function (item) {
+          var p = item.preset;
+          var count = Array.isArray(p.savedRows) ? p.savedRows.length : (p.partIds || []).length;
+          var tag = p.isImportedExcel ? '[Excel] ' : '';
+          return '<option value="' + item.index + '" ' + (item.index === state.selectedPresetIndex ? 'selected' : '') + '>' +
+            tag + p.code + ' — ' + (p.title || p.category) + ' (' + count + ' parts)</option>';
+        }).join('');
+      }
+
+      function renderSavedEstimationList() {
+        $('saved-est-card').classList.toggle('hidden', state.savedEstimations.length === 0);
+        $('saved-hours-min').value = state.savedHoursMin || '';
+        $('saved-hours-max').value = state.savedHoursMax || '';
+        $('saved-parts-min').value = state.savedPartsMin || '';
+        $('saved-parts-max').value = state.savedPartsMax || '';
+        var savedMatches = state.savedEstimations.map(function (rec, idx) {
+          var hours = numericEngineHours(rec.orderMeta && rec.orderMeta.engineHour);
+          var partQty = (rec.rows || []).reduce(function (sum, row) { return sum + (Number(row.qty) || 0); }, 0);
+          return { rec: rec, index: idx, hours: hours, partQty: partQty };
+        }).filter(function (item) {
+          if (state.savedHoursMin !== '' && (item.hours === null || item.hours < Number(state.savedHoursMin))) return false;
+          if (state.savedHoursMax !== '' && (item.hours === null || item.hours > Number(state.savedHoursMax))) return false;
+          if (state.savedPartsMin !== '' && item.partQty < Number(state.savedPartsMin)) return false;
+          if (state.savedPartsMax !== '' && item.partQty > Number(state.savedPartsMax)) return false;
+          return true;
+        });
+        var filteredPartQty = savedMatches.reduce(function (sum, item) { return sum + item.partQty; }, 0);
+        $('saved-est-filter-summary').textContent = 'Showing ' + savedMatches.length + ' of ' + state.savedEstimations.length +
+          ' records • Total parts used in matching records: ' + filteredPartQty + ' • Records without numeric engine hours are excluded when an hour range is applied.';
+        $('saved-est-list').innerHTML = savedMatches.map(function (item) {
+          var rec = item.rec;
+          var hourLabel = item.hours === null ? 'Hours not recorded' : item.hours.toLocaleString() + ' hrs';
+          return '<button type="button" class="btn btn-dark" data-load-est="' + item.index + '"><span class="text-amber">' + rec.estNumber + '</span> • ' +
+            rec.machine + ' • ' + hourLabel + ' • ' + item.partQty + ' parts • ' + fmt(rec.total) + '</button>';
+        }).join('') || '<div class="sub">No saved records match the selected hour and parts filters.</div>';
+      }
+
+      function render() {
+        var machineKeys = Object.keys(state.catalog);
+        if (!state.catalog[state.selectedMachine]) {
+          state.selectedMachine = machineKeys[0] || 'C6';
+        }
+        var curMachine = state.catalog[state.selectedMachine] || { parts: [], presets: [] };
+        var manualCustomCols = (state.pdfConfig.customColumns || []).filter(function (c) { return c.source === 'manual'; });
+
+        Array.prototype.slice.call(document.querySelectorAll('.cur-machine-badge')).forEach(function (el) {
+          el.textContent = state.selectedMachine;
+        });
+
+        $('storage-status').textContent = 'Ready • ' + state.uploadedFiles.length + ' Excel file(s) saved • ' + machineKeys.length + ' Machine Types';
+
+        var hasFiles = state.uploadedFiles.length > 0;
+        $('saved-files-bar').classList.toggle('hidden', !hasFiles);
+        if (hasFiles) {
+          $('saved-files-list').innerHTML = state.uploadedFiles.map(function (f) {
+            var dateTag = f.loadedAt ? ' <span style="opacity:0.75; font-weight:400;">(' + f.loadedAt + ')</span>' : '';
+            return '<div class="saved-file-chip">' +
+              '<span>📄 ' + f.name + dateTag + '</span>' +
+              '<button type="button" data-remove-file="' + f.name.replace(/"/g, '"') + '" title="Remove this file from saved data">✕</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        $('tab-estimator').className = 'nav-tab ' + (state.activeTab === 'ESTIMATOR' ? 'active' : '');
+        $('tab-consolidation').className = 'nav-tab ' + (state.activeTab === 'CONSOLIDATION' ? 'active' : '');
+        $('tab-consolidation').textContent = '2. Master Excel Cost Consolidation & Audit (' + state.uploadedFiles.length + ' Files)';
+        $('view-estimator').classList.toggle('hidden', state.activeTab !== 'ESTIMATOR');
+        $('view-consolidation').classList.toggle('hidden', state.activeTab !== 'CONSOLIDATION');
+
+        $('machine-select').innerHTML = machineKeys.map(function (m) {
+          return '<option value="' + m + '" ' + (m === state.selectedMachine ? 'selected' : '') + '>' + m + '</option>';
+        }).join('');
+
+        $('preset-subtitle-filter').value = state.presetSubtitleFilter || '';
+        $('preset-category-filter').value = state.presetCategoryFilter || 'ALL';
+        renderPresetOptions();
+
+        renderTabMapper();
+        renderPresetChecklist();
+        renderPriceManager();
+        syncPdfConfigInputs();
+
+        $('meta-date').value = state.orderMeta.date || '';
+        $('meta-wo').value = state.orderMeta.workOrderNo || '';
+        $('meta-site').value = state.orderMeta.lastSite || '';
+        $('meta-model').value = state.orderMeta.equipmentModel || '';
+        $('meta-hours').value = state.orderMeta.engineHour || '';
+        $('meta-unit').value = state.orderMeta.unitNumber || '';
+        $('meta-cat').value = state.orderMeta.category || 'Preventive Maintainance';
+        $('meta-priority').value = state.orderMeta.priority || 'P2';
+        $('meta-problem').value = state.orderMeta.problem || '';
+        $('meta-start').value = state.orderMeta.startDate || '';
+        $('meta-finish').value = state.orderMeta.finishDate || '';
+        $('meta-prepared').value = state.orderMeta.preparedBy || '';
+        $('meta-approved').value = state.orderMeta.approvedBy || '';
+        $('est-ref-label').textContent = state.orderMeta.estNumber;
+
+        var siteTotal = 0, yardTotal = 0;
+        var catTotals = {};
+        CATEGORIES.forEach(function (c) { catTotals[c] = 0; });
+
+        state.estRows.forEach(function (r) {
+          var line = (Number(r.qty) || 0) * (Number(r.unitPrice) || 0);
+          if (r.allocation === 'Site') siteTotal += line;
+          else yardTotal += line;
+          catTotals[r.category] = (catTotals[r.category] || 0) + line;
+        });
+
+        var grandTotal = siteTotal + yardTotal;
+
+        $('category-cards').innerHTML =
+          '<div class="cat-card ' + (state.activeCatFilter === 'ALL' ? 'active' : '') + '" data-cat="ALL">' +
+            '<div class="sub">Grand Total (Site + Yard)</div>' +
+            '<div class="c-val text-amber" data-cat-val="ALL">' + fmt(grandTotal) + '</div>' +
+          '</div>' +
+          CATEGORIES.map(function (c) {
+            return '<div class="cat-card ' + (state.activeCatFilter === c ? 'active' : '') + '" data-cat="' + c + '">' +
+              '<div class="sub">' + c + '</div>' +
+              '<div class="c-val" data-cat-val="' + c + '">' + fmt(catTotals[c] || 0) + '</div>' +
+            '</div>';
+          }).join('');
+
+        $('est-rows-thead').innerHTML = '<tr>' +
+          '<th style="width:65px;">Row</th>' +
+          '<th>' + state.selectedMachine + ' Part Drop Down / Extra Item</th>' +
+          manualCustomCols.map(function (c) { return '<th style="width:135px; color:#38bdf8;">' + c.label + '</th>'; }).join('') +
+          '<th style="width:125px;">Supplier</th>' +
+          '<th style="width:105px;">Site/Yard</th>' +
+          '<th class="text-right" style="width:85px;">Qty</th>' +
+          '<th class="text-right" style="width:165px;">Unit Price (SGD)</th>' +
+          '<th class="text-right" style="width:120px;">Cost (SGD)</th>' +
+          '<th style="width:45px;"></th>' +
+        '</tr>';
+
+        var footSpan = 6 + manualCustomCols.length;
+        $('est-rows-tfoot').innerHTML =
+          '<tr><td colspan="' + footSpan + '" class="text-right sub">Total Cost Pertaining to Site (SGD)</td><td id="foot-site-total" class="text-right text-sky">' + fmt(siteTotal) + '</td><td></td></tr>' +
+          '<tr><td colspan="' + footSpan + '" class="text-right sub">Total Cost Pertaining to Yard (SGD)</td><td id="foot-yard-total" class="text-right text-emerald">' + fmt(yardTotal) + '</td><td></td></tr>' +
+          '<tr><td colspan="' + footSpan + '" class="text-right" style="font-weight:700;">GRAND TOTAL COST (SGD)</td><td id="foot-grand-total" class="text-right text-amber" style="font-size:15px;">' + fmt(grandTotal) + '</td><td></td></tr>';
+
+        var availableParts = state.activeCatFilter === 'ALL'
+          ? curMachine.parts
+          : curMachine.parts.filter(function (p) { return p.category === state.activeCatFilter; });
+
+        $('est-rows-tbody').innerHTML = state.estRows.map(function (row, idx) {
+          if (!row.customCols) row.customCols = {};
+          var lineTotal = (Number(row.qty) || 0) * (Number(row.unitPrice) || 0);
+          var libPart = curMachine.parts.find(function (p) { return p.id === row.partId; });
+          var priceChanged = libPart && Math.abs(Number(libPart.unitPrice) - Number(row.unitPrice)) > 0.001;
+
+          var opts = availableParts.map(function (p) {
+            return '<option value="' + p.id + '" ' + (p.id === row.partId ? 'selected' : '') + '>' + p.name + ' (' + fmt(p.unitPrice) + ')</option>';
+          }).join('');
+
+          var customColCells = manualCustomCols.map(function (c) {
+            var val = row.customCols[c.id] || '';
+            return '<td><input type="text" data-row-ccol="' + row.rowId + '" data-ccol-id="' + c.id + '" value="' + val.replace(/"/g, '"') + '" placeholder="' + c.label + '..." style="border-color:#0284c7;" /></td>';
+          }).join('');
+
+          return '<tr>' +
+            '<td class="sub">Row ' + (idx + 1) + '</td>' +
+            '<td>' +
+              '<select data-row-part="' + row.rowId + '">' +
+                '<option value="">-- Select ' + state.selectedMachine + ' Row ' + (idx + 1) + ' Part --</option>' +
+                opts +
+                '<option value="__CUSTOM__" ' + (row.partId === '__CUSTOM__' ? 'selected' : '') + '>+ Manual Extra Part / Custom Task...</option>' +
+              '</select>' +
+              (row.partId === '__CUSTOM__'
+                ? '<input type="text" data-row-custom="' + row.rowId + '" value="' + (row.customName || '').replace(/"/g, '"') + '" placeholder="Enter custom part or task description..." style="margin-top:6px; border-color:#f59e0b;" />'
+                : '') +
+            '</td>' +
+            customColCells +
+            '<td><input type="text" data-row-sup="' + row.rowId + '" value="' + (row.supplier || '').replace(/"/g, '"') + '" /></td>' +
+            '<td><select data-row-alloc="' + row.rowId + '"><option value="Yard" ' + (row.allocation === 'Yard' ? 'selected' : '') + '>Yard</option><option value="Site" ' + (row.allocation === 'Site' ? 'selected' : '') + '>Site</option></select></td>' +
+            '<td><input type="number" min="1" step="1" class="text-right" data-row-qty="' + row.rowId + '" value="' + row.qty + '" /></td>' +
+            '<td>' +
+              '<div class="price-cell-wrap">' +
+                '<input type="number" min="0" step="0.01" class="text-right" data-row-price="' + row.rowId + '" value="' + row.unitPrice + '" />' +
+                (libPart
+                  ? '<button type="button" class="save-price-btn ' + (priceChanged ? '' : 'hidden') + '" data-save-row-price="' + row.rowId + '" title="Save new unit price permanently to library">Save</button>'
+                  : '') +
+              '</div>' +
+            '</td>' +
+            '<td class="text-right text-amber" data-line-cost="' + row.rowId + '">' + fmt(lineTotal) + '</td>' +
+            '<td style="text-align:center;"><button type="button" class="btn btn-rose" style="padding:4px 8px;" data-row-del="' + row.rowId + '">X</button></td>' +
+          '</tr>';
+        }).join('');
+
+        renderSavedEstimationList();
+
+        var summaryItems = state.partsData.filter(function (p) { return p.isSummaryRow; });
+        var cEst = summaryItems.reduce(function (a, b) { return a + b.estTotal; }, 0);
+        var cAct = summaryItems.reduce(function (a, b) { return a + b.actualSpent; }, 0);
+        var cQty = state.partsData.filter(function (p) { return !p.isSummaryRow; }).reduce(function (a, b) { return a + b.qty; }, 0);
+
+        $('kpi-est').textContent = fmt(cEst);
+        $('kpi-act').textContent = fmt(cAct);
+        $('kpi-rem').textContent = fmt(cEst - cAct);
+        $('kpi-qty').textContent = cQty.toLocaleString();
+
+        $('audit-list').innerHTML = state.auditReports.map(function (rep) {
+          return '<div class="card flex-between" style="padding:10px 14px; margin-bottom:8px;">' +
+            '<span class="text-amber">' + rep.fileName + '</span>' +
+            '<div class="flex-wrap" style="font-size:12px;">' +
+              '<span>Summary Est: <strong>' + fmt(rep.summaryEst) + '</strong></span>' +
+              '<span>Summary Spent: <strong class="text-emerald">' + fmt(rep.summaryAct) + '</strong></span>' +
+              '<span>Receipt Tabs Total: <strong>' + fmt(rep.tabEst) + '</strong></span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        $('btn-view-summary').className = 'btn ' + (state.ledgerViewMode === 'SUMMARY' ? 'btn-amber' : 'btn-dark');
+        $('btn-view-parts').className = 'btn ' + (state.ledgerViewMode === 'PARTS' ? 'btn-amber' : 'btn-dark');
+
+        var q = state.searchQuery.toLowerCase().trim();
+        var filtered = state.partsData.filter(function (item) {
+          if (state.ledgerViewMode === 'SUMMARY' && !item.isSummaryRow) return false;
+          if (state.ledgerViewMode === 'PARTS' && item.isSummaryRow) return false;
+          if (q) {
+            return item.equipment.toLowerCase().includes(q) ||
+                   item.description.toLowerCase().includes(q) ||
+                   item.sourceFile.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        $('ledger-tbody').innerHTML = filtered.length === 0
+          ? '<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--muted);">No records loaded. Upload your Excel trackers above to view consolidated costs.</td></tr>'
+          : filtered.map(function (r) {
+              return '<tr>' +
+                '<td class="sub">' + r.sourceFile + '</td>' +
+                '<td style="font-weight:600;">' + r.equipment + '</td>' +
+                '<td>' + r.description + '</td>' +
+                '<td class="text-right">' + r.qty + '</td>' +
+                '<td class="text-right">' + fmt(r.unitPrice) + '</td>' +
+                '<td class="text-right text-amber">' + fmt(r.estTotal) + '</td>' +
+                '<td class="text-right text-emerald">' + fmt(r.actualSpent) + '</td>' +
+              '</tr>';
+            }).join('');
+
+        renderPrintSheet();
+        saveState();
+      }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('button, .cat-card');
+        if (!t) return;
+
+        if (t.dataset.removeFile) {
+          removeSingleUploadedFile(t.dataset.removeFile);
+          return;
+        }
+
+        if (t.id === 'tab-estimator') { state.activeTab = 'ESTIMATOR'; render(); }
+        if (t.id === 'tab-consolidation') { state.activeTab = 'CONSOLIDATION'; render(); }
+
+        if (t.id === 'btn-toggle-add-machine') {
+          $('new-machine-box').classList.toggle('hidden');
+          $('new-machine-name').focus();
+        }
+        if (t.id === 'btn-cancel-add-machine') {
+          $('new-machine-box').classList.add('hidden');
+        }
+        if (t.id === 'btn-confirm-add-machine') {
+          var mName = $('new-machine-name').value.trim();
+          if (!mName) return showToast('Enter a machine name (e.g. BG30).');
+          if (!state.catalog[mName]) {
+            state.catalog[mName] = { parts: [], presets: [] };
+          }
+          state.selectedMachine = mName;
+          state.selectedPresetIndex = 0;
+          state.orderMeta.equipmentModel = mName;
+          state.estRows = [{
+            rowId: 1, partId: '', customName: '', supplier: 'YWH', allocation: 'Yard',
+            category: 'Preventive Maintainance', qty: 1, unitPrice: 0, customCols: {}
+          }];
+          $('new-machine-name').value = '';
+          $('new-machine-box').classList.add('hidden');
+          showToast('Added machine: ' + mName);
+          render();
+        }
+
+        if (t.id === 'btn-delete-machine') {
+          var mKeys = Object.keys(state.catalog);
+          if (mKeys.length <= 1) return showToast('At least 1 machine must remain.');
+          var removedName = state.selectedMachine;
+          delete state.catalog[removedName];
+          state.selectedMachine = Object.keys(state.catalog)[0];
+          state.selectedPresetIndex = 0;
+          showToast('Removed "' + removedName + '" from machine dropdown.');
+          render();
+        }
+
+        if (t.id === 'btn-toggle-tab-mapper') { $('tab-mapper-card').classList.toggle('hidden'); renderTabMapper(); }
+        if (t.id === 'btn-close-tab-mapper') { $('tab-mapper-card').classList.add('hidden'); }
+        if (t.id === 'btn-toggle-lib-form') { $('lib-part-card').classList.toggle('hidden'); }
+        if (t.id === 'btn-toggle-price-mgr') { $('price-mgr-card').classList.toggle('hidden'); renderPriceManager(); }
+        if (t.id === 'btn-close-price-mgr') { $('price-mgr-card').classList.add('hidden'); render(); }
+        if (t.id === 'btn-toggle-preset-builder') { $('preset-builder-card').classList.toggle('hidden'); }
+        if (t.id === 'btn-close-preset-builder') { $('preset-builder-card').classList.add('hidden'); }
+
+        if (t.id === 'btn-apply-selected-preset') {
+          var idx = Number($('preset-select').value);
+          if (isNaN(idx)) return showToast('No preset available to apply.');
+          applyPresetByIndex(idx);
+        }
+
+        if (t.id === 'btn-rename-selected-preset') {
+          var curM = state.catalog[state.selectedMachine];
+          var rIdx = Number($('preset-select').value);
+          if (!curM || !curM.presets || !curM.presets[rIdx]) return showToast('No preset selected.');
+          $('edit-preset-code').value = curM.presets[rIdx].code || '';
+          $('edit-preset-title').value = curM.presets[rIdx].title || '';
+          $('rename-preset-box').classList.remove('hidden');
+          $('edit-preset-code').focus();
+        }
+
+        if (t.id === 'btn-confirm-rename-preset') {
+          var newCode = $('edit-preset-code').value.trim();
+          var newTitle = $('edit-preset-title').value.trim();
+          if (!newCode) return showToast('Enter a preset name.');
+          var rIdx2 = Number($('preset-select').value);
+          var targetP = state.catalog[state.selectedMachine].presets[rIdx2];
+          if (targetP) {
+            targetP.code = newCode;
+            targetP.title = newTitle || targetP.title;
+            showToast('Renamed preset to ' + newCode);
+          }
+          $('rename-preset-box').classList.add('hidden');
+          render();
+        }
+
+        if (t.id === 'btn-cancel-rename-preset') {
+          $('rename-preset-box').classList.add('hidden');
+        }
+
+        if (t.id === 'btn-delete-selected-preset') {
+          var curMDel = state.catalog[state.selectedMachine];
+          var dIdx = Number($('preset-select').value);
+          if (!curMDel || !curMDel.presets || !curMDel.presets[dIdx]) return showToast('No preset selected.');
+          curMDel.presets.splice(dIdx, 1);
+          state.selectedPresetIndex = 0;
+          showToast('Deleted preset from ' + state.selectedMachine);
+          render();
+        }
+
+        if (t.id === 'btn-toggle-pdf-editor') {
+          $('pdf-editor-card').classList.toggle('hidden');
+          renderPrintSheet();
+        }
+        if (t.id === 'btn-close-pdf-editor') {
+          $('pdf-editor-card').classList.add('hidden');
+        }
+        if (t.id === 'btn-reset-pdf-cfg') {
+          state.pdfConfig = JSON.parse(JSON.stringify(DEFAULT_PDF_CONFIG));
+          showToast('Reset PDF formatting to default.');
+          render();
+        }
+
+        if (t.id === 'btn-add-pdf-col') {
+          var colName = $('new-pdf-col-name').value.trim();
+          var colSource = $('new-pdf-col-source').value;
+          var colAlign = $('new-pdf-col-align').value;
+          if (!colName) return showToast('Type a column header name first.');
+          if (!Array.isArray(state.pdfConfig.customColumns)) state.pdfConfig.customColumns = [];
+          state.pdfConfig.customColumns.push({
+            id: 'ccol-' + Date.now(),
+            label: colName,
+            source: colSource,
+            align: colAlign
+          });
+          $('new-pdf-col-name').value = '';
+          showToast('Added "' + colName + '" column to PDF format.');
+          render();
+        }
+
+        if (t.dataset.pdfColLeft !== undefined) {
+          var iLeft = Number(t.dataset.pdfColLeft);
+          var arrL = state.pdfConfig.customColumns;
+          if (iLeft > 0) {
+            var tmpL = arrL[iLeft - 1];
+            arrL[iLeft - 1] = arrL[iLeft];
+            arrL[iLeft] = tmpL;
+            render();
+          }
+        }
+        if (t.dataset.pdfColRight !== undefined) {
+          var iRight = Number(t.dataset.pdfColRight);
+          var arrR = state.pdfConfig.customColumns;
+          if (iRight < arrR.length - 1) {
+            var tmpR = arrR[iRight + 1];
+            arrR[iRight + 1] = arrR[iRight];
+            arrR[iRight] = tmpR;
+            render();
+          }
+        }
+        if (t.dataset.pdfColDel !== undefined) {
+          var iDel = Number(t.dataset.pdfColDel);
+          state.pdfConfig.customColumns.splice(iDel, 1);
+          showToast('Removed custom PDF column.');
+          render();
+        }
+
+        if (t.dataset.saveRowPrice) {
+          var rId = Number(t.dataset.saveRowPrice);
+          var row = state.estRows.find(function (r) { return r.rowId === rId; });
+          if (row && row.partId && row.partId !== '__CUSTOM__') {
+            var curParts = state.catalog[state.selectedMachine].parts;
+            var libPart = curParts.find(function (p) { return p.id === row.partId; });
+            if (libPart) {
+              libPart.unitPrice = Number(row.unitPrice) || 0;
+              libPart.supplier = row.supplier || libPart.supplier;
+              showToast('Updated "' + libPart.name + '" library price to ' + fmt(libPart.unitPrice));
+              render();
+            }
+          }
+        }
+
+        if (t.dataset.libDelId) {
+          var delPid = t.dataset.libDelId;
+          state.catalog[state.selectedMachine].parts = state.catalog[state.selectedMachine].parts.filter(function (p) {
+            return p.id !== delPid;
+          });
+          showToast('Removed part from library.');
+          render();
+        }
+
+        if (t.id === 'btn-save-lib-part') {
+          var name = $('lib-part-name').value.trim();
+          var price = Number($('lib-part-price').value);
+          if (!name || price < 0) return showToast('Enter a valid part name and unit price.');
+          state.catalog[state.selectedMachine].parts.push({
+            id: state.selectedMachine.toLowerCase().replace(/\s+/g, '-') + '-lib-' + Date.now(),
+            name: name,
+            supplier: $('lib-part-supplier').value.trim() || 'YWH',
+            allocation: $('lib-part-alloc').value,
+            category: $('lib-part-cat').value,
+            defaultQty: Number($('lib-part-qty').value) || 1,
+            unitPrice: price
+          });
+          $('lib-part-name').value = '';
+          $('lib-part-price').value = '';
+          $('lib-part-card').classList.add('hidden');
+          showToast('Added "' + name + '" to ' + state.selectedMachine + ' library.');
+          render();
+        }
+
+        if (t.id === 'btn-create-preset') {
+          var code = $('new-preset-code').value.trim();
+          var title = $('new-preset-title').value.trim();
+          var cat = $('new-preset-cat').value;
+          var prio = $('new-preset-priority').value;
+          var checkedIds = Array.prototype.slice.call(document.querySelectorAll('.preset-part-chk:checked')).map(function (cb) {
+            return cb.value;
+          });
+          if (!code) return showToast('Enter a Preset Name / Code.');
+          if (!checkedIds.length) return showToast('Tick at least 1 part from the checklist.');
+
+          state.catalog[state.selectedMachine].presets.push({
+            code: code,
+            title: title || (cat + ' Package'),
+            category: cat,
+            priority: prio,
+            partIds: checkedIds
+          });
+          state.selectedPresetIndex = state.catalog[state.selectedMachine].presets.length - 1;
+          $('new-preset-code').value = '';
+          $('new-preset-title').value = '';
+          $('preset-builder-card').classList.add('hidden');
+          showToast('Saved new preset "' + code + '" under ' + state.selectedMachine);
+          render();
+        }
+
+        if (t.id === 'btn-save-current-rows-as-preset') {
+          var code2 = $('new-preset-code').value.trim();
+          var title2 = $('new-preset-title').value.trim();
+          var cat2 = $('new-preset-cat').value;
+          var prio2 = $('new-preset-priority').value;
+          var validRows = state.estRows.filter(function (r) { return resolveDesc(r); });
+          if (!code2) return showToast('Enter a Preset Name / Code.');
+          if (!validRows.length) return showToast('Select at least 1 part row in the table below.');
+
+          var ids = validRows.map(function (r) { return r.partId; }).filter(function (id) { return id && id !== '__CUSTOM__'; });
+          state.catalog[state.selectedMachine].presets.push({
+            code: code2,
+            title: title2 || (cat2 + ' Package'),
+            category: cat2,
+            priority: prio2,
+            partIds: ids,
+            savedRows: JSON.parse(JSON.stringify(validRows))
+          });
+          state.selectedPresetIndex = state.catalog[state.selectedMachine].presets.length - 1;
+          $('new-preset-code').value = '';
+          $('new-preset-title').value = '';
+          $('preset-builder-card').classList.add('hidden');
+          showToast('Saved current table rows as "' + code2 + '" under ' + state.selectedMachine);
+          render();
+        }
+
+        if (t.dataset.cat) { state.activeCatFilter = t.dataset.cat; render(); }
+
+        if (t.id === 'btn-clear-preset-filters') {
+          state.presetSubtitleFilter = '';
+          state.presetCategoryFilter = 'ALL';
+          render();
+        }
+        if (t.id === 'btn-clear-saved-filters') {
+          state.savedHoursMin = '';
+          state.savedHoursMax = '';
+          state.savedPartsMin = '';
+          state.savedPartsMax = '';
+          render();
+        }
+
+        if (t.id === 'btn-add-row') {
+          var nextId = state.estRows.length ? Math.max.apply(null, state.estRows.map(function (r) { return r.rowId; })) + 1 : 1;
+          state.estRows.push({
+            rowId: nextId,
+            partId: '',
+            customName: '',
+            supplier: 'YWH',
+            allocation: 'Yard',
+            category: state.activeCatFilter === 'ALL' ? state.orderMeta.category : state.activeCatFilter,
+            qty: 1,
+            unitPrice: 0,
+            customCols: {}
+          });
+          render();
+        }
+
+        if (t.dataset.rowDel) {
+          var id = Number(t.dataset.rowDel);
+          state.estRows = state.estRows.filter(function (r) { return r.rowId !== id; });
+          render();
+        }
+
+        if (t.id === 'btn-save-est') {
+          var valid = state.estRows.filter(function (r) { return resolveDesc(r); });
+          if (!valid.length) return showToast('Select at least 1 part before saving.');
+          var total = valid.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.unitPrice) || 0); }, 0);
+          var rec = {
+            estNumber: state.orderMeta.estNumber,
+            machine: state.selectedMachine,
+            orderMeta: JSON.parse(JSON.stringify(state.orderMeta)),
+            rows: JSON.parse(JSON.stringify(valid)),
+            total: total
+          };
+          state.savedEstimations = [rec].concat(state.savedEstimations.filter(function (x) { return x.estNumber !== rec.estNumber; }));
+          var match = state.orderMeta.estNumber.match(/^(.*?)(\d+)$/);
+          if (match) {
+            var nextNum = String(Number(match[2]) + 1);
+            while (nextNum.length < match[2].length) nextNum = '0' + nextNum;
+            state.orderMeta.estNumber = match[1] + nextNum;
+          }
+          showToast('Saved ' + rec.estNumber + ' (' + fmt(total) + ')');
+          render();
+        }
+
+        if (t.dataset.loadEst !== undefined) {
+          var loaded = state.savedEstimations[Number(t.dataset.loadEst)];
+          if (loaded) {
+            state.selectedMachine = loaded.machine;
+            state.orderMeta = JSON.parse(JSON.stringify(loaded.orderMeta));
+            state.estRows = JSON.parse(JSON.stringify(loaded.rows));
+            showToast('Loaded ' + loaded.estNumber);
+            render();
+          }
+        }
+
+        if (t.id === 'btn-print-pdf') {
+          renderPrintSheet();
+          window.print();
+        }
+
+        if (t.id === 'btn-export-xlsx') {
+          ensureXLSX(function (XLSX) {
+            var m = state.orderMeta;
+            var customCols = state.pdfConfig.customColumns || [];
+            var siteTotal = 0, yardTotal = 0;
+
+            var headerRow = ['', 'Task', '', '', '', '', ''];
+            customCols.forEach(function (c) { headerRow.push(c.label); });
+            headerRow.push('Supplier', 'Site/Yard', 'Cost (' + (state.pdfConfig.currencyLabel || 'SGD') + ')');
+
+            var aoa = [
+              [],
+              ['', state.pdfConfig.docTitle || 'Repair Estimation'],
+              [],
+              [],
+              ['', 'Date : ' + m.date, '', '', '', '', 'Engine Hour: ' + m.engineHour, 'Unit Number: ' + m.unitNumber, '', 'Work Order / Service No: ' + m.workOrderNo],
+              ['', 'Last Site: ' + m.lastSite],
+              ['', 'Equipment/ Model: ' + m.equipmentModel],
+              ['', 'Problem: ' + m.problem],
+              [],
+              ['', 'Start : ' + m.startDate + '          Finish : ' + m.finishDate],
+              ['', 'Category', '', '', '', 'Priority', '', m.priority === 'P1' ? '[X] P1 Urgent' : 'P1 Urgent', m.priority === 'P2' ? '[X] P2 (-7 Days)' : 'P2 (-7 Days)', m.priority === 'P3' ? '[X] P3 7-30 Days' : 'P3 7-30 Days', m.priority === 'P4' ? '[X] P4 30-60 Days' : 'P4 30-60 Days'],
+              [
+                '',
+                m.category === 'Preventive Maintainance' ? '[X] Preventive Maintainance' : 'Preventive Maintainance',
+                m.category === 'Corrective Maintainance' ? '[X] Corrective Maintainance' : 'Corrective Maintainance',
+                m.category === 'Property Damage' ? '[X] Property Damage' : 'Property Damage',
+                m.category === 'Modification' ? '[X] Modification' : 'Modification'
+              ],
+              headerRow
+            ];
+
+            state.estRows.forEach(function (r) {
+              var desc = resolveDesc(r);
+              if (!desc) return;
+              var qty = Number(r.qty) || 1;
+              var unit = Number(r.unitPrice) || 0;
+              var cost = qty * unit;
+              if (r.allocation === 'Site') siteTotal += cost;
+              else yardTotal += cost;
+
+              var rowArr = ['', qty > 1 ? desc + ' (Qty: ' + qty + ' @ $' + unit.toFixed(2) + ')' : desc, '', '', '', '', ''];
+              customCols.forEach(function (c) { rowArr.push(getCustomColCellValue(r, c)); });
+              rowArr.push(r.supplier || 'YWH', r.allocation || 'Yard', cost);
+              aoa.push(rowArr);
+            });
+
+            var padBlanks = new Array(7 + customCols.length).fill('');
+            aoa.push([]);
+            aoa.push(['', 'Total Cost Pertaining to Site (' + (state.pdfConfig.currencyLabel || 'SGD') + ')'].concat(padBlanks, [siteTotal]));
+            aoa.push(['', 'Total Cost Pertaining to Yard (' + (state.pdfConfig.currencyLabel || 'SGD') + ')'].concat(padBlanks, [yardTotal]));
+            aoa.push(['', 'Grand Total Cost (' + (state.pdfConfig.currencyLabel || 'SGD') + ')'].concat(padBlanks, [siteTotal + yardTotal]));
+            aoa.push([]);
+            aoa.push(['', 'Prepared by: ' + m.preparedBy, '', '', '', '', 'Approved by: ' + m.approvedBy]);
+            aoa.push(['', 'Signature: ', '', '', '', '', 'Signature: ']);
+            aoa.push([]);
+            aoa.push(['', state.pdfConfig.footerCode || 'ASE-OE-FM-1013-SGP  Rev: 0_2 Oct 2017']);
+
+            var ws = XLSX.utils.aoa_to_sheet(aoa);
+            var wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Template');
+            XLSX.writeFile(wb, 'Repair_Estimation_' + (m.workOrderNo || m.estNumber) + '_' + state.selectedMachine + '.xlsx');
+          });
+        }
+
+        if (t.id === 'btn-export-json') {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'workshop-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+
+        if (t.id === 'btn-clear-all') {
+          state.partsData = [];
+          state.uploadedFiles = [];
+          state.auditReports = [];
+          state.savedEstimations = [];
+          state.catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+          state.selectedMachine = 'C6';
+          state.selectedPresetIndex = 0;
+          showToast('Cleared uploaded trackers & reset machine list.');
+          render();
+        }
+
+        if (t.id === 'btn-view-summary') { state.ledgerViewMode = 'SUMMARY'; render(); }
+        if (t.id === 'btn-view-parts') { state.ledgerViewMode = 'PARTS'; render(); }
+      });
+
+      document.addEventListener('change', function (e) {
+        var el = e.target;
+
+        if (el.dataset.remapMachine !== undefined) {
+          var fromMachine = el.dataset.remapMachine;
+          var pIdxFrom = Number(el.dataset.remapIdx);
+          var toMachine = el.value;
+          if (fromMachine !== toMachine && state.catalog[fromMachine] && state.catalog[toMachine]) {
+            var movedPreset = state.catalog[fromMachine].presets.splice(pIdxFrom, 1)[0];
+            if (movedPreset) {
+              (movedPreset.partIds || []).forEach(function (pid) {
+                var partObj = state.catalog[fromMachine].parts.find(function (p) { return p.id === pid; });
+                if (partObj && !state.catalog[toMachine].parts.some(function (p2) { return p2.id === pid; })) {
+                  state.catalog[toMachine].parts.push(JSON.parse(JSON.stringify(partObj)));
+                }
+              });
+              state.catalog[toMachine].presets.push(movedPreset);
+              showToast('Moved "' + movedPreset.code + '" to ' + toMachine + ' presets.');
+              render();
+            }
+          }
+        }
+
+        if (el.id === 'machine-select') {
+          state.selectedMachine = el.value;
+          state.selectedPresetIndex = 0;
+          state.activeCatFilter = 'ALL';
+          state.orderMeta.equipmentModel = el.value;
+          $('rename-preset-box').classList.add('hidden');
+
+          var curM = state.catalog[el.value];
+          if (curM && curM.presets && curM.presets.length > 0) {
+            applyPresetByIndex(0);
+          } else {
+            state.estRows = [
+              { rowId: 1, partId: '', customName: '', supplier: 'YWH', allocation: 'Yard', category: 'Preventive Maintainance', qty: 1, unitPrice: 0, customCols: {} },
+              { rowId: 2, partId: '', customName: '', supplier: 'YWH', allocation: 'Site', category: 'Corrective Maintainance', qty: 1, unitPrice: 0, customCols: {} }
+            ];
+            render();
+          }
+        }
+
+        if (el.id === 'preset-select') {
+          var pIdx = Number(el.value);
+          if (!isNaN(pIdx)) applyPresetByIndex(pIdx);
+        }
+        if (el.id === 'preset-category-filter') {
+          state.presetCategoryFilter = el.value;
+          renderPresetOptions();
+          saveState();
+        }
+
+        if (el.dataset.rowPart) {
+          var id = Number(el.dataset.rowPart);
+          var val = el.value;
+          var row = state.estRows.find(function (r) { return r.rowId === id; });
+          if (!row) return;
+          if (val === '__CUSTOM__') {
+            row.partId = '__CUSTOM__';
+            row.customName = '';
+            row.unitPrice = 0;
+          } else {
+            var parts = (state.catalog[state.selectedMachine] && state.catalog[state.selectedMachine].parts) || [];
+            var p = parts.find(function (x) { return x.id === val; });
+            row.partId = val;
+            if (p) {
+              row.supplier = p.supplier || 'YWH';
+              row.allocation = p.allocation || 'Yard';
+              row.category = p.category;
+              row.qty = p.defaultQty || 1;
+              row.unitPrice = p.unitPrice || 0;
+            }
+          }
+          render();
+        }
+        if (el.dataset.rowAlloc) {
+          var rAlloc = state.estRows.find(function (r) { return r.rowId === Number(el.dataset.rowAlloc); });
+          if (rAlloc) { rAlloc.allocation = el.value; updateLiveTotals(); }
+        }
+        if (el.id === 'meta-cat') { state.orderMeta.category = el.value; render(); }
+        if (el.id === 'meta-priority') { state.orderMeta.priority = el.value; render(); }
+
+        if (el.id === 'pdf-cfg-paper') { state.pdfConfig.paperSize = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-density') { state.pdfConfig.density = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-theme') { state.pdfConfig.theme = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-rownum') { state.pdfConfig.showRowNumbers = el.checked; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-breakdown') { state.pdfConfig.showUnitBreakdown = el.checked; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-supplier') { state.pdfConfig.showSupplier = el.checked; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-alloc') { state.pdfConfig.showAllocation = el.checked; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-subtotals') { state.pdfConfig.showSubtotals = el.checked; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-chk-signatures') { state.pdfConfig.showSignatures = el.checked; renderPrintSheet(); saveState(); }
+
+        if (el.dataset.libEditCat) {
+          var lp1 = state.catalog[state.selectedMachine].parts.find(function (p) { return p.id === el.dataset.libEditCat; });
+          if (lp1) { lp1.category = el.value; saveState(); }
+        }
+        if (el.dataset.libEditAlloc) {
+          var lp2 = state.catalog[state.selectedMachine].parts.find(function (p) { return p.id === el.dataset.libEditAlloc; });
+          if (lp2) { lp2.allocation = el.value; saveState(); }
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        var el = e.target;
+        if (el.id === 'meta-date') { state.orderMeta.date = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-wo') { state.orderMeta.workOrderNo = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-site') { state.orderMeta.lastSite = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-model') { state.orderMeta.equipmentModel = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-hours') { state.orderMeta.engineHour = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-unit') { state.orderMeta.unitNumber = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-problem') { state.orderMeta.problem = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-start') { state.orderMeta.startDate = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-finish') { state.orderMeta.finishDate = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-prepared') { state.orderMeta.preparedBy = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'meta-approved') { state.orderMeta.approvedBy = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'ledger-search') { state.searchQuery = el.value; render(); }
+        if (el.id === 'preset-subtitle-filter') {
+          state.presetSubtitleFilter = el.value;
+          renderPresetOptions();
+          saveState();
+        }
+        if (el.id === 'saved-hours-min') { state.savedHoursMin = el.value; renderSavedEstimationList(); saveState(); }
+        if (el.id === 'saved-hours-max') { state.savedHoursMax = el.value; renderSavedEstimationList(); saveState(); }
+        if (el.id === 'saved-parts-min') { state.savedPartsMin = el.value; renderSavedEstimationList(); saveState(); }
+        if (el.id === 'saved-parts-max') { state.savedPartsMax = el.value; renderSavedEstimationList(); saveState(); }
+
+        if (el.id === 'pdf-cfg-title') { state.pdfConfig.docTitle = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-company') { state.pdfConfig.companyHeader = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-footer') { state.pdfConfig.footerCode = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-currency') { state.pdfConfig.currencyLabel = el.value; renderPrintSheet(); saveState(); }
+        if (el.id === 'pdf-cfg-minrows') { state.pdfConfig.minRows = Number(el.value) || 18; renderPrintSheet(); saveState(); }
+
+        if (el.dataset.rowCcol) {
+          var rcc = state.estRows.find(function (r) { return r.rowId === Number(el.dataset.rowCcol); });
+          if (rcc) {
+            if (!rcc.customCols) rcc.customCols = {};
+            rcc.customCols[el.dataset.ccolId] = el.value;
+            renderPrintSheet();
+            saveState();
+          }
+        }
+        if (el.dataset.rowCustom) {
+          var rc = state.estRows.find(function (r) { return r.rowId === Number(el.dataset.rowCustom); });
+          if (rc) { rc.customName = el.value; renderPrintSheet(); saveState(); }
+        }
+        if (el.dataset.rowSup) {
+          var rs = state.estRows.find(function (r) { return r.rowId === Number(el.dataset.rowSup); });
+          if (rs) { rs.supplier = el.value; renderPrintSheet(); saveState(); }
+        }
+        if (el.dataset.rowQty) {
+          var rq = state.estRows.find(function (r) { return r.rowId === Number(el.dataset.rowQty); });
+          if (rq) {
+            rq.qty = el.value === '' ? 0 : Number(el.value);
+            updateLiveTotals();
+          }
+        }
+        if (el.dataset.rowPrice) {
+          var rId = Number(el.dataset.rowPrice);
+          var rp = state.estRows.find(function (r) { return r.rowId === rId; });
+          if (rp) {
+            rp.unitPrice = el.value === '' ? 0 : Number(el.value);
+            var libP = (state.catalog[state.selectedMachine].parts || []).find(function (p) { return p.id === rp.partId; });
+            var saveBtn = document.querySelector('[data-save-row-price="' + rId + '"]');
+            if (saveBtn && libP) {
+              var changed = Math.abs(Number(libP.unitPrice) - Number(rp.unitPrice)) > 0.001;
+              saveBtn.classList.toggle('hidden', !changed);
+            }
+            updateLiveTotals();
+          }
+        }
+
+        if (el.dataset.libEditName) {
+          var pN = state.catalog[state.selectedMachine].parts.find(function (p) { return p.id === el.dataset.libEditName; });
+          if (pN) { pN.name = el.value; saveState(); }
+        }
+        if (el.dataset.libEditSup) {
+          var pS = state.catalog[state.selectedMachine].parts.find(function (p) { return p.id === el.dataset.libEditSup; });
+          if (pS) { pS.supplier = el.value; saveState(); }
+        }
+        if (el.dataset.libEditPrice) {
+          var pP = state.catalog[state.selectedMachine].parts.find(function (p) { return p.id === el.dataset.libEditPrice; });
+          if (pP) {
+            pP.unitPrice = el.value === '' ? 0 : Number(el.value);
+            state.estRows.forEach(function (r) {
+              if (r.partId === pP.id) {
+                r.unitPrice = pP.unitPrice;
+                var rowInput = document.querySelector('[data-row-price="' + r.rowId + '"]');
+                if (rowInput) rowInput.value = pP.unitPrice;
+              }
+            });
+            updateLiveTotals();
+          }
+        }
+      });
+
+      $('excel-upload-input').addEventListener('change', function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length) return;
+        ensureXLSX(function (XLSX) {
+          var idx = 0;
+          var totalTabsImported = 0;
+
+          function nextFile() {
+            if (idx >= files.length) {
+              showToast('Saved ' + files.length + ' file(s) & categorized ' + totalTabsImported + ' sheet(s) into data.');
+              e.target.value = '';
+              render();
+              return;
+            }
+            var file = files[idx++];
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              state.partsData = state.partsData.filter(function (p) { return p.sourceFile !== file.name; });
+              state.auditReports = state.auditReports.filter(function (a) { return a.fileName !== file.name; });
+              state.uploadedFiles = state.uploadedFiles.filter(function (f) { return f.name !== file.name; });
+
+              var wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array', cellFormula: true, cellNF: true });
+              var summaryTab = wb.SheetNames.find(function (n) { return /repair\s*(estimation\s*)?summary/i.test(n.trim()); });
+              var summaryEst = 0, summaryAct = 0;
+
+              if (summaryTab) {
+                var sheet = wb.Sheets[summaryTab];
+                var range = XLSX.utils.decode_range(sheet['!ref'] || 'A1:A1');
+                var hRow = -1, eqCol = -1, woCol = -1, estCol = -1, actCol = -1, stCol = -1, lkCol = -1;
+
+                for (var r = range.s.r; r <= Math.min(range.e.r, 15); r++) {
+                  for (var c = range.s.c; c <= range.e.c; c++) {
+                    var cell = sheet[XLSX.utils.encode_cell({ r: r, c: c })];
+                    var txt = String(cell && cell.v ? cell.v : '').trim().toLowerCase();
+                    if (txt.indexOf('equipment') !== -1) { hRow = r; eqCol = c; }
+                    if (txt.indexOf('work order') !== -1) woCol = c;
+                    if (txt.indexOf('estimate price') !== -1 || txt.indexOf('est. price') !== -1) estCol = c;
+                    if (txt.indexOf('actual price') !== -1 || txt.indexOf('actual spent') !== -1) actCol = c;
+                    if ((txt.indexOf('stauts') !== -1 || txt.indexOf('status') !== -1) && stCol === -1) stCol = c;
+                    if (txt.indexOf('press link') !== -1 || txt.indexOf('move forwards') !== -1) lkCol = c;
+                  }
+                  if (hRow !== -1 && estCol !== -1) break;
+                }
+
+                var maxCol = lkCol !== -1 ? lkCol : range.e.c;
+                var lastEq = '', lastWO = '';
+                var seen = {};
+
+                if (hRow !== -1 && estCol !== -1) {
+                  for (var r2 = hRow + 1; r2 <= range.e.r; r2++) {
+                    var isEnd = false;
+                    for (var c2 = 0; c2 <= maxCol; c2++) {
+                      var cObj = sheet[XLSX.utils.encode_cell({ r: r2, c: c2 })];
+                      if (/^total$/i.test(String(cObj && cObj.v ? cObj.v : '').trim())) isEnd = true;
+                    }
+                    if (isEnd) break;
+
+                    var eqC = eqCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r2, c: eqCol })] : null;
+                    var woC = woCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r2, c: woCol })] : null;
+                    var stC = stCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r2, c: stCol })] : null;
+                    var lkC = lkCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r2, c: lkCol })] : null;
+
+                    var eq = String(eqC && eqC.v ? eqC.v : '').trim();
+                    var wo = String(woC && woC.v ? woC.v : '').trim();
+                    var st = String(stC && stC.v ? stC.v : '').trim().toLowerCase();
+                    var lk = String(lkC && lkC.v ? lkC.v : '').trim();
+
+                    if (eq) lastEq = eq;
+                    if (wo) lastWO = wo;
+                    if (st.indexOf('not required') !== -1 || st.indexOf('discussion') !== -1) continue;
+
+                    var eCell = sheet[XLSX.utils.encode_cell({ r: r2, c: estCol })];
+                    var aCell = actCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r2, c: actCol })] : null;
+                    var eVal = Number(eCell && eCell.v);
+                    var aVal = Number(aCell && aCell.v);
+
+                    if (!isNaN(eVal) && eVal > 0 && lastEq) {
+                      var key = lastWO + '|' + lk.replace(/['!A1]/g, '') + '|' + eVal;
+                      if (lk && lastWO && seen[key]) continue;
+                      if (lk && lastWO) seen[key] = true;
+
+                      summaryEst += eVal;
+                      summaryAct += !isNaN(aVal) ? aVal : 0;
+                      state.partsData.push({
+                        sourceFile: file.name,
+                        isSummaryRow: true,
+                        equipment: lastEq,
+                        description: lastEq + ' (Master Approved Repair)',
+                        qty: 1,
+                        unitPrice: eVal,
+                        estTotal: eVal,
+                        actualSpent: !isNaN(aVal) ? aVal : 0
+                      });
+                    }
+                  }
+                }
+              }
+
+              var tabTotal = 0;
+              wb.SheetNames.forEach(function (tab) {
+                if (tab === summaryTab) return;
+                var sheet = wb.Sheets[tab];
+                var range = XLSX.utils.decode_range(sheet['!ref'] || 'A1:A1');
+                var hRow = -1, dCol = -1, sCol = -1, qCol = -1, uCol = -1, tCol = -1;
+
+                for (var r = range.s.r; r <= range.e.r; r++) {
+                  for (var c = range.s.c; c <= range.e.c; c++) {
+                    var cell = sheet[XLSX.utils.encode_cell({ r: r, c: c })];
+                    var txt = String(cell && cell.v ? cell.v : '').trim().toLowerCase();
+                    if (/description|scope|part|item|task/.test(txt) && dCol === -1) { hRow = r; dCol = c; }
+                    if (/supplier|vendor/.test(txt) && sCol === -1) sCol = c;
+                    if (/reqd|qty|quantity/.test(txt) && qCol === -1) qCol = c;
+                    if (/unit\s*rate|unit\s*price|each/.test(txt) && uCol === -1) uCol = c;
+                    if (/total|amount|cost/.test(txt) && !/unit/.test(txt) && tCol === -1) tCol = c;
+                  }
+                  if (hRow !== -1 && dCol !== -1 && (uCol !== -1 || tCol !== -1)) break;
+                }
+
+                if (hRow === -1 || dCol === -1) return;
+
+                var rawTabName = tab.trim();
+                var targetMachine = matchTabToExistingMachine(rawTabName, state.selectedMachine);
+                var ids = [];
+
+                for (var r3 = hRow + 1; r3 <= range.e.r; r3++) {
+                  var dCell = sheet[XLSX.utils.encode_cell({ r: r3, c: dCol })];
+                  var desc = String(dCell && dCell.v ? dCell.v : '').trim();
+                  if (!desc || /^(sub-?total|total|grand total)/i.test(desc)) continue;
+                  var sCell = sCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r3, c: sCol })] : null;
+                  var sup = String(sCell && sCell.v ? sCell.v : 'YWH').trim();
+                  var qCell = qCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r3, c: qCol })] : null;
+                  var qRaw = qCell ? Number(qCell.v) : 1;
+                  var qty = !isNaN(qRaw) && qRaw > 0 ? qRaw : 1;
+                  var uCell = uCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r3, c: uCol })] : null;
+                  var tCell = tCol !== -1 ? sheet[XLSX.utils.encode_cell({ r: r3, c: tCol })] : null;
+                  var uRaw = uCell ? Number(uCell.v) : NaN;
+                  var tRaw = tCell ? Number(tCell.v) : NaN;
+                  var unit = !isNaN(uRaw) && uRaw > 0 ? uRaw : (!isNaN(tRaw) && tRaw > 0 ? tRaw / qty : 0);
+                  var line = !isNaN(tRaw) && tRaw > 0 ? tRaw : unit * qty;
+
+                  if (line > 0) {
+                    tabTotal += line;
+                    state.partsData.push({
+                      sourceFile: file.name,
+                      isSummaryRow: false,
+                      equipment: rawTabName,
+                      description: desc,
+                      qty: qty,
+                      unitPrice: unit,
+                      estTotal: line,
+                      actualSpent: 0
+                    });
+
+                    var existingPart = state.catalog[targetMachine].parts.find(function (p) { return p.name === desc; });
+                    var pid = existingPart ? existingPart.id : (targetMachine.toLowerCase().replace(/\s+/g, '-') + '-xl-' + r3 + '-' + Date.now());
+                    if (!existingPart) {
+                      state.catalog[targetMachine].parts.push({
+                        id: pid,
+                        name: desc,
+                        supplier: sup || 'YWH',
+                        allocation: /site/i.test(rawTabName) ? 'Site' : 'Yard',
+                        category: classifyCategory(desc),
+                        defaultQty: qty,
+                        unitPrice: Number(unit.toFixed(2))
+                      });
+                    }
+                    ids.push(pid);
+                  }
+                }
+
+                if (ids.length) {
+                  totalTabsImported++;
+                  var existingPresetIdx = state.catalog[targetMachine].presets.findIndex(function (pr) { return pr.code === rawTabName; });
+                  var presetObj = {
+                    code: rawTabName,
+                    title: 'Imported Sheet (' + file.name + ')',
+                    category: 'Corrective Maintainance',
+                    priority: 'P2',
+                    partIds: ids,
+                    isImportedExcel: true,
+                    sourceFile: file.name
+                  };
+                  if (existingPresetIdx !== -1) {
+                    state.catalog[targetMachine].presets[existingPresetIdx] = presetObj;
+                  } else {
+                    state.catalog[targetMachine].presets.push(presetObj);
+                  }
+                }
+              });
+
+              var nowStamp = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+              state.uploadedFiles.push({ name: file.name, loadedAt: nowStamp });
+              state.auditReports.push({ fileName: file.name, summaryEst: summaryEst, summaryAct: summaryAct, tabEst: tabTotal });
+              nextFile();
+            };
+            reader.readAsArrayBuffer(file);
+          }
+          nextFile();
+        });
+      });
+
+      $('json-import-input').addEventListener('change', function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var parsed = JSON.parse(ev.target.result);
+          applyLoadedState(parsed);
+          showToast('Workspace restored & saved from backup.');
+          render();
+        };
+        reader.readAsText(f);
+      });
+
+      loadStateFromStorage().then(function () {
+        render();
+      }).catch(function () {
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
